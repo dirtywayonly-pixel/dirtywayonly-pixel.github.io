@@ -4,19 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DirtyWayOnly</title>
-<meta name="description" content="Apps by DirtyWayOnly">
+<meta name="description" content="Games and apps by DirtyWayOnly">
 <link rel="stylesheet" href="/style.css">
+<style>
+.tabs{display:flex;gap:8px;margin:28px 0 4px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--acc);font-weight:700}
+.card h3{margin-top:16px}
+.badge{display:inline-block;font-size:.78rem;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 10px;margin-left:6px;vertical-align:middle}
+</style>
 </head>
 <body>
 <main>
 <h1>DirtyWayOnly</h1>
 <p class="mut">앱과 게임을 만듭니다. · We make apps and games.</p>
-<div class="card">
-<h3><a href="/diary/">타임머신 다이어리 · Time Machine Diary</a></h3>
-<p>오늘을 쓰러 왔다가, 과거의 나를 만나는 일기 앱<br><span lang="en">A diary that shows you the same date in past years.</span></p>
-<p><a href="/diary/privacy/">개인정보처리방침 · Privacy Policy</a></p>
+
+<div class="tabs" role="tablist" hidden>
+  <button role="tab" id="t-games" aria-controls="games" aria-selected="true">게임 · Games</button>
+  <button role="tab" id="t-apps" aria-controls="apps" aria-selected="false">앱 · Apps</button>
 </div>
+
+<section id="games" role="tabpanel" aria-labelledby="t-games">
+  <div class="card">
+    <h3>Cosmo Solitaire<span class="badge">준비 중 · Coming soon</span></h3>
+    <p>카드 게임<br><span lang="en">A solitaire card game.</span></p>
+  </div>
+  <div class="card">
+    <h3>Pipe World<span class="badge">준비 중 · Coming soon</span></h3>
+    <p>퍼즐 게임<br><span lang="en">A puzzle game.</span></p>
+  </div>
+  <div class="card">
+    <h3>Shinobi Slide<span class="badge">준비 중 · Coming soon</span></h3>
+    <p>게임<br><span lang="en">A game.</span></p>
+  </div>
+</section>
+
+<section id="apps" role="tabpanel" aria-labelledby="t-apps">
+  <div class="card">
+    <h3><a href="/diary/">타임머신 다이어리 · Time Machine Diary</a></h3>
+    <p>오늘을 쓰러 왔다가, 과거의 나를 만나는 일기 앱<br><span lang="en">A diary that shows you the same date in past years.</span></p>
+    <p><a href="/diary/privacy/">개인정보처리방침 · Privacy Policy</a></p>
+  </div>
+</section>
+
 <footer>DirtyWayOnly · <a href="mailto:dirtywayonly@gmail.com">dirtywayonly@gmail.com</a></footer>
 </main>
+<script>
+// 스크립트가 없으면 두 목록이 모두 보인다.
+const list = document.querySelector('.tabs');
+const tabs = [...list.children];
+function show(id) {
+  for (const t of tabs) {
+    const on = t.getAttribute('aria-controls') === id;
+    t.setAttribute('aria-selected', on);
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  }
+}
+list.hidden = false;
+for (const t of tabs) t.onclick = () => { const id = t.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); show(id); };
+show(location.hash === '#apps' ? 'apps' : 'games');
+</script>
 </body>
 </html>

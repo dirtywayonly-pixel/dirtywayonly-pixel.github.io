@@ -31,7 +31,7 @@ html:lang(ja) body,html:lang(zh-TW) body{word-break:auto-phrase}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tag{margin:6px 0 0;color:var(--mut);font-size:1.02rem;line-height:1.7}
 .tag strong{color:var(--fg);font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
-.tag strong::before{content:"";display:inline-block;width:4px;height:1.05em;margin-right:10px;vertical-align:-.15em;border-radius:2px;background:linear-gradient(var(--acc),var(--acc3))}
+.tag strong::before{content:"";display:inline-block;width:4px;height:1.05em;margin-inline-end:10px;vertical-align:-.15em;border-radius:2px;background:linear-gradient(var(--acc),var(--acc3))}
 .tabs{display:flex;gap:10px;margin:36px 0 8px;border:0}
 .tabs button{font:inherit;font-weight:600;background:rgba(23,23,28,.75);border:1px solid var(--line);border-radius:99px;color:var(--mut);padding:9px 20px;cursor:pointer;transition:.2s}
 .tabs button:hover{color:var(--fg);border-color:var(--acc)}
@@ -66,7 +66,7 @@ footer a{color:var(--acc)}
 <main>
 <div class="langbar"><label class="sr" for="lang">Language</label>
 <select id="lang" aria-label="Language">
-<option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="th">ไทย</option><option value="zh-TW">繁體中文</option>
+<option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="th">ไทย</option><option value="zh-TW">繁體中文</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="zh-CN">简体中文</option><option value="pl">Polski</option><option value="nl">Nederlands</option><option value="ar">العربية</option>
 </select></div>
 <h1 class="sr">DirtyWayOnly</h1>
 <img class="logo" src="/logo.png" width="760" height="509" alt="Dirty Way Only logo">
@@ -134,7 +134,19 @@ const T = {
     diary_title:'ไดอารี่ไทม์แมชชีน', diary:'ไดอารี่ที่แสดงวันเดียวกันของปีก่อน ๆ'},
   'zh-TW': {guide:'玩法說明', guide_app:'使用說明', tagline:'我們的方式，我們的路。', games:'遊戲', apps:'應用程式', soon:'即將推出', install:'在 Google Play 下載', privacy:'隱私權政策',
     cosmo:'帶著愛犬遨遊太空的接龍紙牌遊戲', pipe:'用鑽頭鑽向地底深處，打造全新世界的休閒遊戲', shinobi:'滑了又滑，開出忍者之路的滑動拼圖',
-    diary_title:'時光機日記', diary:'寫下今天，遇見過去的自己的日記 App'}
+    diary_title:'時光機日記', diary:'寫下今天，遇見過去的自己的日記 App'},
+  fr: {"tagline": "Notre façon, notre route.", "games": "Jeux", "apps": "Applis", "soon": "Bientôt disponible", "install": "Disponible sur Google Play", "privacy": "Politique de confidentialité", "cosmo": "Traversez les étoiles avec votre chien, une partie de solitaire à la fois.", "pipe": "Forez en profondeur et bâtissez un monde.", "shinobi": "Glissez et dégagez le chemin du shinobi.", "diary_title": "Journal Machine à remonter le temps", "diary": "Un journal qui vous montre la même date des années passées.", "guide": "Comment jouer", "guide_app": "Mode d'emploi"},
+  de: {"tagline": "Unser Weg, unsere Straße.", "games": "Spiele", "apps": "Apps", "soon": "Demnächst verfügbar", "install": "Jetzt bei Google Play", "privacy": "Datenschutzerklärung", "cosmo": "Reise mit deinem Hund durch die Sterne, eine Patience nach der anderen.", "pipe": "Bohre dich tief in die Erde und baue eine Welt auf.", "shinobi": "Gleite los und räume dem Shinobi den Weg frei.", "diary_title": "Zeitmaschinen-Tagebuch", "diary": "Ein Tagebuch, das dir dasselbe Datum aus früheren Jahren zeigt.", "guide": "So wird gespielt", "guide_app": "So geht's"},
+  it: {"tagline": "A modo nostro, sulla nostra strada.", "games": "Giochi", "apps": "App", "soon": "Prossimamente", "install": "Disponibile su Google Play", "privacy": "Informativa sulla privacy", "cosmo": "Attraversa le stelle con il tuo cane, una partita di solitario alla volta.", "pipe": "Scava in profondità sottoterra e costruisci un mondo.", "shinobi": "Scivola e libera la strada dello shinobi.", "diary_title": "Diario della Macchina del Tempo", "diary": "Un diario che ti mostra la stessa data degli anni passati.", "guide": "Come si gioca", "guide_app": "Come si usa"},
+  ru: {"tagline": "Наш путь, наша дорога.", "games": "Игры", "apps": "Приложения", "soon": "Скоро", "install": "Доступно в Google Play", "privacy": "Политика конфиденциальности", "cosmo": "Путешествуйте по звёздам вместе с собакой, партия за партией.", "pipe": "Бурите глубоко под землёй и стройте целый мир.", "shinobi": "Скользите и расчистите путь шиноби.", "diary_title": "Дневник машины времени", "diary": "Дневник, который показывает ту же дату в прошлые годы.", "guide": "Как играть", "guide_app": "Как пользоваться"},
+  id: {"tagline": "Cara kita, jalan kita.", "games": "Game", "apps": "Aplikasi", "soon": "Segera hadir", "install": "Dapatkan di Google Play", "privacy": "Kebijakan Privasi", "cosmo": "Jelajahi bintang bersama anjingmu, satu permainan solitaire demi satu.", "pipe": "Bor jauh ke dalam tanah dan bangun sebuah dunia.", "shinobi": "Geser, dan bukakan jalan sang shinobi.", "diary_title": "Buku Harian Mesin Waktu", "diary": "Buku harian yang menampilkan tanggal yang sama di tahun-tahun lalu.", "guide": "Cara bermain", "guide_app": "Cara menggunakan"},
+  vi: {"tagline": "Cách của chúng ta, con đường của chúng ta.", "games": "Trò chơi", "apps": "Ứng dụng", "soon": "Sắp ra mắt", "install": "Tải trên Google Play", "privacy": "Chính sách quyền riêng tư", "cosmo": "Du hành giữa các vì sao cùng chú chó của bạn, từng ván solitaire một.", "pipe": "Khoan sâu xuống lòng đất và xây dựng một thế giới.", "shinobi": "Trượt đi và dọn đường cho shinobi.", "diary_title": "Nhật Ký Cỗ Máy Thời Gian", "diary": "Cuốn nhật ký cho bạn thấy cùng một ngày của những năm trước.", "guide": "Cách chơi", "guide_app": "Cách sử dụng"},
+  tr: {"tagline": "Bizim yolumuz, bizim yolculuğumuz.", "games": "Oyunlar", "apps": "Uygulamalar", "soon": "Çok yakında", "install": "Google Play'den edinin", "privacy": "Gizlilik Politikası", "cosmo": "Köpeğinle yıldızları aş, her seferinde bir solitaire oyunuyla.", "pipe": "Yerin derinliklerine in ve bir dünya kur.", "shinobi": "Kay ve shinobinin yolunu aç.", "diary_title": "Zaman Makinesi Günlüğü", "diary": "Geçmiş yıllardaki aynı tarihi sana gösteren bir günlük.", "guide": "Nasıl oynanır", "guide_app": "Nasıl kullanılır"},
+  hi: {"tagline": "हमारा तरीका, हमारी राह।", "games": "गेम्स", "apps": "ऐप्स", "soon": "जल्द आ रहा है", "install": "Google Play पर पाएँ", "privacy": "गोपनीयता नीति", "cosmo": "अपने कुत्ते के साथ सितारों के पार चलें, एक-एक सॉलिटेयर गेम के साथ।", "pipe": "ज़मीन के गहरे अंदर खुदाई करें और एक दुनिया बसाएँ।", "shinobi": "स्लाइड करें और शिनोबी का रास्ता साफ़ करें।", "diary_title": "टाइम मशीन डायरी", "diary": "एक ऐसी डायरी जो बीते सालों की यही तारीख़ आपको दिखाती है।", "guide": "कैसे खेलें", "guide_app": "कैसे इस्तेमाल करें"},
+  'zh-CN': {"tagline": "我们的方式，我们的路。", "games": "游戏", "apps": "应用", "soon": "即将上线", "install": "前往 Google Play 获取", "privacy": "隐私政策", "cosmo": "带上你的小狗，一局纸牌接一局，穿越星空。", "pipe": "向地底深处钻探，建造一个世界。", "shinobi": "滑动前进，为忍者扫清道路。", "diary_title": "时光机日记", "diary": "一本能让你看到往年同一天的日记。", "guide": "玩法说明", "guide_app": "使用说明"},
+  pl: {"tagline": "Nasza droga, nasze zasady.", "games": "Gry", "apps": "Aplikacje", "soon": "Już wkrótce", "install": "Pobierz z Google Play", "privacy": "Polityka prywatności", "cosmo": "Przemierzaj gwiazdy z psem, partia pasjansa za partią.", "pipe": "Wierć głęboko pod ziemią i zbuduj świat.", "shinobi": "Ślizgaj się i oczyść shinobi drogę.", "diary_title": "Dziennik Wehikuł Czasu", "diary": "Dziennik, który pokazuje ten sam dzień z minionych lat.", "guide": "Jak grać", "guide_app": "Jak korzystać"},
+  nl: {"tagline": "Onze weg, onze route.", "games": "Games", "apps": "Apps", "soon": "Binnenkort", "install": "Downloaden via Google Play", "privacy": "Privacybeleid", "cosmo": "Reis met je hond langs de sterren, één potje solitaire per keer.", "pipe": "Boor diep onder de grond en bouw een wereld.", "shinobi": "Glijd en maak de weg vrij voor de shinobi.", "diary_title": "Tijdmachine-dagboek", "diary": "Een dagboek dat je dezelfde datum in voorgaande jaren laat zien.", "guide": "Hoe speel je", "guide_app": "Hoe gebruik je"},
+  ar: {"tagline": "طريقنا، دربنا.", "games": "الألعاب", "apps": "التطبيقات", "soon": "قريبًا", "install": "احصل عليه من Google Play", "privacy": "سياسة الخصوصية", "cosmo": "اعبر النجوم مع كلبك، لعبة سوليتير تلو الأخرى.", "pipe": "احفر في أعماق الأرض وابنِ عالمًا.", "shinobi": "انزلق وافتح الطريق أمام الشينوبي.", "diary_title": "يوميات آلة الزمن", "diary": "يوميات تعرض لك التاريخ نفسه في السنوات الماضية.", "guide": "طريقة اللعب", "guide_app": "طريقة الاستخدام"}
 };
 const LANGS = ['en', ...Object.keys(T)];
 const nodes = [...document.querySelectorAll('[data-i18n]')];
@@ -146,19 +158,19 @@ function pick() {
   if (LANGS.includes(q)) return q;
   try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
   for (const l of navigator.languages || [navigator.language || 'en']) {
-    const c = String(l).toLowerCase();
-    if (c.startsWith('ko')) return 'ko';
-    if (c.startsWith('ja')) return 'ja';
-    if (c.startsWith('es')) return 'es';
-    if (c.startsWith('pt')) return 'pt-BR';
-    if (c.startsWith('th')) return 'th';
+    const c = String(l).toLowerCase(), b = c.split('-')[0];
     if (c === 'zh-tw' || c === 'zh-hk' || c === 'zh-mo' || c.includes('hant')) return 'zh-TW';
-    if (c.startsWith('en')) return 'en';
+    if (b === 'zh') return 'zh-CN';
+    if (b === 'pt') return 'pt-BR';
+    if (b === 'in') return 'id';
+    if (['ko','ja','es','th','fr','de','it','ru','id','vi','tr','hi','pl','nl','ar'].includes(b)) return b;
+    if (b === 'en') return 'en';
   }
   return 'en';
 }
 function apply(lang) {
   document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   sel.value = lang;
   for (const n of nodes) n.textContent = (T[lang] && T[lang][n.dataset.i18n]) || EN[n.dataset.i18n];
   // 글자가 들어간 이미지는 같은 언어 판이 있으면 그것을 쓴다(없으면 영어 판).

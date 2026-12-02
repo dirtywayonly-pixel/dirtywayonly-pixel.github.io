@@ -5,13 +5,39 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DirtyWayOnly</title>
 <meta name="description" content="Games and apps by DirtyWayOnly">
-<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#0a0b14">
 <style>
-.tabs{display:flex;gap:8px;margin:28px 0 4px;border-bottom:1px solid var(--line)}
-.tabs button{font:inherit;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:8px 14px;cursor:pointer}
-.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--acc);font-weight:700}
-.card h3{margin-top:16px}
-.badge{display:inline-block;font-size:.78rem;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 10px;margin-left:6px;vertical-align:middle}
+:root{--bg:#0a0b14;--fg:#eef0ff;--mut:#9aa0c4;--line:#262a4a;--card:#12142a;--acc:#7cf5ff;--acc2:#c06bff;--acc3:#ff5fa2}
+html{background:var(--bg)}
+body{background:
+ radial-gradient(900px 500px at 15% -10%,rgba(192,107,255,.25),transparent 60%),
+ radial-gradient(800px 500px at 100% 0%,rgba(124,245,255,.18),transparent 60%),
+ linear-gradient(rgba(124,245,255,.05) 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,rgba(124,245,255,.05) 1px,transparent 1px) 0 0/48px 48px,var(--bg);
+ background-attachment:fixed;color:var(--fg);min-height:100vh}
+main{max-width:860px;padding:56px 20px 64px}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:.02em;margin:0 0 10px;font-weight:900;
+ background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 18px rgba(192,107,255,.45))}
+.mut{color:var(--mut);font-size:1.05rem}
+.tabs{display:flex;gap:10px;margin:36px 0 8px;border:0}
+.tabs button{font:inherit;font-weight:600;background:rgba(18,20,42,.7);border:1px solid var(--line);border-radius:99px;color:var(--mut);padding:9px 20px;cursor:pointer;transition:.2s}
+.tabs button:hover{color:var(--fg);border-color:var(--acc)}
+.tabs button[aria-selected="true"]{color:#07080f;background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 0 22px rgba(124,245,255,.4)}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:18px}
+section[hidden]{display:none}
+.card{position:relative;margin:0;padding:22px 20px 18px;border-radius:16px;background:linear-gradient(160deg,rgba(24,27,58,.9),rgba(14,16,34,.9));border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3))}
+.card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 36px rgba(124,245,255,.16),0 0 0 1px rgba(124,245,255,.25)}
+.card h3{margin:0 0 10px;font-size:1.2rem;line-height:1.35}
+.card h3 a{text-decoration:none;color:var(--fg)}
+.card h3 a:hover{color:var(--acc)}
+.card p{margin:0 0 10px;color:var(--mut);font-size:.95rem;line-height:1.6}
+.card p a{color:var(--acc)}
+.badge{display:block;width:max-content;font-size:.75rem;font-weight:700;color:var(--acc3);border:1px solid rgba(255,95,162,.5);background:rgba(255,95,162,.1);border-radius:99px;padding:1px 12px;margin:10px 0 0}
+footer{border-top:1px solid var(--line);margin-top:56px;color:var(--mut);text-align:center}
+footer a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.card,.tabs button{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>

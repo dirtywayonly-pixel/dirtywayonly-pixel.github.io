@@ -5,36 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DirtyWayOnly</title>
 <meta name="description" content="Games and apps by DirtyWayOnly">
-<meta name="theme-color" content="#0a0b14">
+<meta name="theme-color" content="#0d0d10">
 <style>
-:root{--bg:#0a0b14;--fg:#eef0ff;--mut:#9aa0c4;--line:#262a4a;--card:#12142a;--acc:#7cf5ff;--acc2:#c06bff;--acc3:#ff5fa2}
+:root{--bg:#0d0d10;--fg:#eef0ff;--mut:#a8a8b5;--line:#2c2c35;--card:#17171c;--acc:#ff7a1a;--acc2:#ffb066;--acc3:#ff4d1a}
 html{background:var(--bg)}
 body{margin:0;background:
- radial-gradient(900px 500px at 15% -10%,rgba(192,107,255,.25),transparent 60%),
- radial-gradient(800px 500px at 100% 0%,rgba(124,245,255,.18),transparent 60%),
- linear-gradient(rgba(124,245,255,.05) 1px,transparent 1px) 0 0/48px 48px,
- linear-gradient(90deg,rgba(124,245,255,.05) 1px,transparent 1px) 0 0/48px 48px,var(--bg);
+ radial-gradient(900px 500px at 15% -10%,rgba(255,122,26,.20),transparent 60%),
+ radial-gradient(800px 500px at 100% 0%,rgba(255,77,26,.12),transparent 60%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg);
  background-attachment:fixed;color:var(--fg);min-height:100vh}
 main{max-width:860px;padding:56px 20px 64px}
-h1{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:.02em;margin:0 0 10px;font-weight:900;
- background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 0 18px rgba(192,107,255,.45))}
+.logo{display:block;width:min(100%,460px);height:auto;margin:0 0 4px -6px;filter:drop-shadow(0 0 28px rgba(255,122,26,.25))}
+h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mut{color:var(--mut);font-size:1.05rem}
 .tabs{display:flex;gap:10px;margin:36px 0 8px;border:0}
-.tabs button{font:inherit;font-weight:600;background:rgba(18,20,42,.7);border:1px solid var(--line);border-radius:99px;color:var(--mut);padding:9px 20px;cursor:pointer;transition:.2s}
+.tabs button{font:inherit;font-weight:600;background:rgba(23,23,28,.75);border:1px solid var(--line);border-radius:99px;color:var(--mut);padding:9px 20px;cursor:pointer;transition:.2s}
 .tabs button:hover{color:var(--fg);border-color:var(--acc)}
-.tabs button[aria-selected="true"]{color:#07080f;background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 0 22px rgba(124,245,255,.4)}
+.tabs button[aria-selected="true"]{color:#07080f;background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 0 22px rgba(255,122,26,.45)}
 section{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:18px}
 section[hidden]{display:none}
-.card{position:relative;margin:0;padding:22px 20px 18px;border-radius:16px;background:linear-gradient(160deg,rgba(24,27,58,.9),rgba(14,16,34,.9));border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card{position:relative;margin:0;padding:22px 20px 18px;border-radius:16px;background:linear-gradient(160deg,rgba(30,30,38,.92),rgba(18,18,23,.92));border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3))}
-.card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 36px rgba(124,245,255,.16),0 0 0 1px rgba(124,245,255,.25)}
+.card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 36px rgba(255,122,26,.18),0 0 0 1px rgba(255,122,26,.3)}
 .card h3{margin:0 0 10px;font-size:1.2rem;line-height:1.35}
 .card h3 a{text-decoration:none;color:var(--fg)}
 .card h3 a:hover{color:var(--acc)}
 .card p{margin:0 0 10px;color:var(--mut);font-size:.95rem;line-height:1.6}
 .card p a{color:var(--acc)}
-.badge{display:block;width:max-content;font-size:.75rem;font-weight:700;color:var(--acc3);border:1px solid rgba(255,95,162,.5);background:rgba(255,95,162,.1);border-radius:99px;padding:1px 12px;margin:10px 0 0}
+.badge{display:block;width:max-content;font-size:.75rem;font-weight:700;color:var(--acc3);border:1px solid rgba(255,122,26,.55);background:rgba(255,122,26,.1);border-radius:99px;padding:1px 12px;margin:10px 0 0}
 footer{border-top:1px solid var(--line);margin-top:56px;color:var(--mut);text-align:center}
 footer a{color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.card,.tabs button{transition:none}.card:hover{transform:none}}
@@ -42,7 +41,8 @@ footer a{color:var(--acc)}
 </head>
 <body>
 <main>
-<h1>DirtyWayOnly</h1>
+<h1 class="sr">DirtyWayOnly</h1>
+<img class="logo" src="logo.png" width="760" height="509" alt="Dirty Way Only 로고">
 <p class="mut">앱과 게임을 만듭니다. · We make apps and games.</p>
 
 <div class="tabs" role="tablist" hidden>

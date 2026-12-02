@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shinobi Slide - How to play</title>
+<meta name="description" content="A portrait ninja puzzle. Swipe once and your ninja slides until something stops them, then throws shuriken. Defeat every goblin within the move limit.">
+<meta name="theme-color" content="#0d0d10">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0d0d10;--fg:#eef0ff;--mut:#a8a8b5;--line:#2c2c35;--card:#17171c;--acc:#ff7a1a;--acc2:#ffb066;--acc3:#ff4d1a}
+html{background:var(--bg)}
+body{margin:0;overflow-wrap:break-word;background:
+ radial-gradient(900px 500px at 15% -10%,rgba(255,122,26,.20),transparent 60%),
+ radial-gradient(800px 500px at 100% 0%,rgba(255,77,26,.12),transparent 60%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg);
+ background-attachment:fixed;color:var(--fg);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP",sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+html:lang(ko) body{word-break:keep-all}
+html:lang(ja) body,html:lang(zh-TW) body{word-break:auto-phrase}
+a{color:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.back{text-decoration:none;font-weight:600;color:var(--mut);white-space:nowrap}
+.back:hover{color:var(--acc)}
+.top select{font:inherit;font-size:.85rem;color:var(--fg);background-color:rgba(23,23,28,.85);border:1px solid var(--line);border-radius:99px;padding:6px 30px 6px 14px;cursor:pointer;appearance:none;-webkit-appearance:none;
+ background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.top select:hover,.top select:focus-visible{border-color:var(--acc);outline:0}
+.top option{background:#17171c;color:#eef0ff}
+.thumb{border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1024/500;background:#111}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+h1{margin:20px 0 8px;font-size:1.9rem;line-height:1.25}
+.sum{margin:0 0 8px;color:var(--mut);font-size:1.02rem;text-wrap:pretty}
+.sec{margin-top:18px;padding:20px 22px;border-radius:16px;background:linear-gradient(160deg,rgba(30,30,38,.92),rgba(18,18,23,.92));border:1px solid var(--line);position:relative;overflow:hidden}
+.sec::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3))}
+.sec h2{margin:2px 0 12px;font-size:1.15rem;color:var(--acc2)}
+.sec ul{margin:0;padding-left:1.2em}
+.sec li{margin:0 0 10px;color:var(--fg);font-size:.98rem;text-wrap:pretty}
+.sec li:last-child{margin-bottom:0}
+.sec li::marker{color:var(--acc)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:var(--mut);text-align:center}
+@media (min-width:700px){main{padding-top:40px}h1{font-size:2.2rem}.sec li{font-size:1.02rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="/" data-i18n="back">← Home</a>
+<label class="sr" for="lang">Language</label>
+<select id="lang" aria-label="Language">
+<option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="th">ไทย</option><option value="zh-TW">繁體中文</option>
+</select></div>
+<div class="hero"><div class="thumb"><img data-name="shinobi" data-langs="ko" src="/images/shinobi.webp" alt="Shinobi Slide" width="800" height="391"></div>
+<h1>Shinobi Slide</h1>
+<p class="sum" data-i18n="summary">A portrait ninja puzzle. Swipe once and your ninja slides until something stops them, then throws shuriken. Defeat every goblin within the move limit.</p></div>
+<section class="sec"><h2 data-i18n="h_controls">Controls</h2><ul><li data-i18n="s0i0">Swipe up, down, left or right anywhere on the screen. One finger is all you need.</li><li data-i18n="s0i1">Made a mistake? Use undo to take back your last move. If you are stuck, you can get a hint by watching an ad.</li></ul></section><section class="sec"><h2 data-i18n="h_rules">Rules</h2><ul><li data-i18n="s1i0">Goal: defeat every goblin on the board before you run out of moves. There is no time limit, so take your time.</li><li data-i18n="s1i1">Your ninja always slides in the direction you swipe until a wall or an obstacle stops them. You cannot stop halfway.</li><li data-i18n="s1i2">When your ninja stops, they throw shuriken in four directions (up, down, left and right). Any goblin hit by a shuriken is defeated.</li><li data-i18n="s1i3">Every swipe counts as one move, so plan the order of your stops before you slide.</li></ul></section><section class="sec"><h2 data-i18n="h_more">More</h2><ul><li data-i18n="s2i0">Gadgets: stop cushions, cracked walls, arrow pads, warp scrolls, powder kegs, shield goblins and more appear as you go. The first time a new gadget shows up, a practice stage teaches you how it works.</li><li data-i18n="s2i1">There are over 1,000 puzzles. Remove Ads (a one-time purchase) turns off ads and lets you get shuriken with a single tap.</li></ul></section>
+<footer>DirtyWayOnly · <a href="mailto:dirtywayonly@gmail.com">dirtywayonly@gmail.com</a></footer>
+</main>
+<script>
+const T = {"ko": {"back": "← 홈으로", "h_rules": "규칙", "h_controls": "조작 방법", "h_tips": "도움말", "h_start": "시작하기", "h_more": "더 알아보기", "summary": "세로 화면 닌자 퍼즐이에요. 한 번 밀면 닌자가 무언가에 막힐 때까지 미끄러지고, 멈추면 수리검을 던져요. 정해진 이동 횟수 안에 도깨비를 모두 잡으세요.", "s0i0": "화면 어디서든 위, 아래, 왼쪽, 오른쪽으로 밀어요. 손가락 하나면 충분해요.", "s0i1": "실수했다면 되돌리기로 직전 움직임을 취소해요. 막혔을 때는 광고를 보고 힌트를 받을 수 있어요.", "s1i0": "목표: 이동 횟수가 다 떨어지기 전에 판 위의 도깨비를 모두 잡는 것이에요. 시간 제한은 없으니 천천히 생각하세요.", "s1i1": "닌자는 민 방향으로 벽이나 장애물에 막힐 때까지 계속 미끄러져요. 중간에 멈출 수는 없어요.", "s1i2": "닌자가 멈추면 위, 아래, 왼쪽, 오른쪽 네 방향으로 수리검을 던져요. 수리검에 맞은 도깨비는 사라져요.", "s1i3": "밀 때마다 이동 횟수가 1씩 줄어요. 미끄러지기 전에 어디서 멈출지 순서를 미리 생각해 보세요.", "s2i0": "장치: 멈춤 방석, 금 간 벽, 화살표 발판, 순간이동 족자, 폭탄 통, 방패 도깨비 등이 계속 나와요. 새 장치가 처음 나올 때는 연습 판에서 쓰는 법을 알려 줘요.", "s2i1": "퍼즐은 1,000개가 넘어요. 광고 제거(1회 구매)를 사면 광고가 사라지고, 버튼만 누르면 수리검을 받을 수 있어요."}, "ja": {"back": "← ホームへ", "h_rules": "ルール", "h_controls": "操作方法", "h_tips": "ヒント", "h_start": "はじめに", "h_more": "その他", "summary": "縦画面の忍者パズルです。1回スワイプすると、忍者は何かに止められるまで滑り、止まると手裏剣を投げます。決められた手数の中ですべての鬼を倒しましょう。", "s0i0": "画面のどこでも上・下・左・右にスワイプします。指1本で遊べます。", "s0i1": "間違えたら「元に戻す」で直前の動きを取り消せます。行き詰まったときは、広告を見てヒントをもらえます。", "s1i0": "目的：手数がなくなる前に、盤面の鬼をすべて倒すことです。時間制限はないので、ゆっくり考えましょう。", "s1i1": "忍者はスワイプした方向に、壁や障害物に止められるまで滑り続けます。途中で止まることはできません。", "s1i2": "忍者が止まると、上・下・左・右の4方向に手裏剣を投げます。手裏剣に当たった鬼は倒されます。", "s1i3": "スワイプするたびに手数が1つ減ります。滑る前に、どこで止まるかの順番を考えておきましょう。", "s2i0": "ギミック：止まり座布団、ひび割れた壁、矢印の足場、ワープの巻物、火薬樽、盾持ちの鬼などが次々に登場します。新しいギミックが初めて出るときは、練習ステージで使い方を教えてくれます。", "s2i1": "パズルは1,000以上あります。広告削除（1回購入）を買うと広告が消え、ボタンを押すだけで手裏剣を受け取れます。"}, "es": {"back": "← Inicio", "h_rules": "Reglas", "h_controls": "Controles", "h_tips": "Consejos", "h_start": "Primeros pasos", "h_more": "Más", "summary": "Un rompecabezas ninja en vertical. Desliza una vez y tu ninja se desliza hasta que algo lo detiene; entonces lanza shuriken. Derrota a todos los duendes dentro del límite de movimientos.", "s0i0": "Desliza hacia arriba, abajo, izquierda o derecha en cualquier parte de la pantalla. Basta con un dedo.", "s0i1": "¿Te equivocaste? Usa deshacer para anular tu último movimiento. Si te atascas, puedes obtener una pista viendo un anuncio.", "s1i0": "Objetivo: derrotar a todos los duendes del tablero antes de quedarte sin movimientos. No hay límite de tiempo, así que tómate tu tiempo.", "s1i1": "Tu ninja siempre se desliza en la dirección que deslizas hasta que una pared o un obstáculo lo detiene. No puedes parar a medio camino.", "s1i2": "Cuando tu ninja se detiene, lanza shuriken en cuatro direcciones (arriba, abajo, izquierda y derecha). Cualquier duende alcanzado por un shuriken es derrotado.", "s1i3": "Cada deslizamiento cuenta como un movimiento, así que planea el orden de tus paradas antes de deslizar.", "s2i0": "Artilugios: cojines de parada, muros agrietados, plataformas de flecha, pergaminos de teletransporte, barriles de pólvora, duendes con escudo y más irán apareciendo. La primera vez que aparece uno nuevo, un nivel de práctica te enseña cómo funciona.", "s2i1": "Hay más de 1.000 puzles. Quitar anuncios (compra única) desactiva los anuncios y te da shuriken con un solo toque."}, "pt-BR": {"back": "← Início", "h_rules": "Regras", "h_controls": "Controles", "h_tips": "Dicas", "h_start": "Primeiros passos", "h_more": "Mais", "summary": "Um quebra-cabeça ninja em modo retrato. Deslize uma vez e seu ninja desliza até algo pará-lo; então ele lança shuriken. Derrote todos os duendes dentro do limite de movimentos.", "s0i0": "Deslize para cima, baixo, esquerda ou direita em qualquer lugar da tela. Um dedo é o suficiente.", "s0i1": "Errou? Use desfazer para voltar sua última jogada. Se travar, você pode ganhar uma dica assistindo a um anúncio.", "s1i0": "Objetivo: derrotar todos os duendes da mesa antes de acabarem os movimentos. Não há limite de tempo, então vá com calma.", "s1i1": "Seu ninja sempre desliza na direção do deslize até uma parede ou obstáculo pará-lo. Não dá para parar no meio.", "s1i2": "Quando seu ninja para, ele lança shuriken em quatro direções (cima, baixo, esquerda e direita). Todo duende atingido por um shuriken é derrotado.", "s1i3": "Cada deslize conta como um movimento, então planeje a ordem das paradas antes de deslizar.", "s2i0": "Dispositivos: almofadas de parada, paredes rachadas, plataformas de seta, pergaminhos de teletransporte, barris de pólvora, duendes com escudo e mais vão aparecendo. Na primeira vez que um novo aparece, uma fase de treino ensina como funciona.", "s2i1": "Há mais de 1.000 quebra-cabeças. Remover anúncios (compra única) desativa os anúncios e dá shuriken com um único toque."}, "th": {"back": "← หน้าแรก", "h_rules": "กติกา", "h_controls": "วิธีควบคุม", "h_tips": "เคล็ดลับ", "h_start": "เริ่มต้นใช้งาน", "h_more": "เพิ่มเติม", "summary": "เกมปริศนานินจาแนวตั้ง ปัดครั้งเดียว นินจาจะไถลไปจนกว่าจะมีอะไรขวาง แล้วขว้างชูริเคน กำจัดปีศาจให้หมดภายในจำนวนการเคลื่อนที่ที่กำหนด", "s0i0": "ปัดขึ้น ลง ซ้าย หรือขวาตรงไหนของหน้าจอก็ได้ ใช้นิ้วเดียวก็พอ", "s0i1": "พลาดไปหรือ ใช้ย้อนกลับเพื่อยกเลิกการเคลื่อนที่ล่าสุด ถ้าติดอยู่ ดูโฆษณาเพื่อรับคำใบ้ได้", "s1i0": "เป้าหมาย: กำจัดปีศาจทั้งหมดบนกระดานก่อนที่จำนวนการเคลื่อนที่จะหมด ไม่มีเวลาจำกัด จึงคิดช้า ๆ ได้", "s1i1": "นินจาจะไถลไปในทิศที่คุณปัดจนกว่าจะชนกำแพงหรือสิ่งกีดขวาง หยุดกลางทางไม่ได้", "s1i2": "เมื่อนินจาหยุด จะขว้างชูริเคนสี่ทิศ (บน ล่าง ซ้าย ขวา) ปีศาจที่ถูกชูริเคนโดนจะถูกกำจัด", "s1i3": "การปัดแต่ละครั้งนับเป็น 1 การเคลื่อนที่ ดังนั้นควรวางแผนลำดับจุดหยุดก่อนจะไถล", "s2i0": "อุปกรณ์: เบาะหยุด กำแพงร้าว แผ่นลูกศร ม้วนวาร์ป ถังดินปืน ปีศาจถือโล่ และอื่น ๆ จะทยอยปรากฏ เมื่ออุปกรณ์ใหม่โผล่มาครั้งแรก จะมีด่านฝึกสอนวิธีใช้", "s2i1": "มีปริศนามากกว่า 1,000 ข้อ การลบโฆษณา (ซื้อครั้งเดียว) จะปิดโฆษณาและรับชูริเคนได้ด้วยการแตะครั้งเดียว"}, "zh-TW": {"back": "← 回首頁", "h_rules": "規則", "h_controls": "操作方式", "h_tips": "小技巧", "h_start": "開始使用", "h_more": "更多", "summary": "直式忍者益智遊戲。滑動一次，忍者會滑行直到被擋住，停下後就會丟出手裏劍。請在限定步數內打倒所有小鬼。", "s0i0": "在畫面任何位置向上、下、左、右滑動，一根手指就夠了。", "s0i1": "走錯了嗎？用「復原」取消上一步。卡關時可以觀看廣告獲得提示。", "s1i0": "目標：在步數用完前打倒盤面上所有小鬼。沒有時間限制，慢慢想吧。", "s1i1": "忍者會朝你滑動的方向一直滑行，直到被牆壁或障礙物擋住，無法在半途停下。", "s1i2": "忍者停下後會朝上、下、左、右四個方向丟出手裏劍，被手裏劍打到的小鬼就會被打倒。", "s1i3": "每滑動一次就算一步，所以滑出去之前先規劃好停下的順序。", "s2i0": "機關：停止墊、裂牆、箭頭踏板、傳送卷軸、火藥桶、持盾小鬼等會陸續登場。新機關第一次出現時，會有練習關卡教你怎麼用。", "s2i1": "共有超過 1,000 道謎題。「移除廣告」（一次性購買）可關閉廣告，並讓你只點一下就能獲得手裏劍。"}};
+const LANGS = ['en', ...Object.keys(T)];
+const nodes = [...document.querySelectorAll('[data-i18n]')];
+const EN = Object.fromEntries(nodes.map(n => [n.dataset.i18n, n.textContent]));
+const sel = document.getElementById('lang');
+function pick() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+  for (const l of navigator.languages || [navigator.language || 'en']) {
+    const c = String(l).toLowerCase();
+    if (c.startsWith('ko')) return 'ko';
+    if (c.startsWith('ja')) return 'ja';
+    if (c.startsWith('es')) return 'es';
+    if (c.startsWith('pt')) return 'pt-BR';
+    if (c.startsWith('th')) return 'th';
+    if (c === 'zh-tw' || c === 'zh-hk' || c === 'zh-mo' || c.includes('hant')) return 'zh-TW';
+    if (c.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+function apply(lang) {
+  document.documentElement.lang = lang;
+  sel.value = lang;
+  for (const n of nodes) n.textContent = (T[lang] && T[lang][n.dataset.i18n]) || EN[n.dataset.i18n];
+  for (const im of document.querySelectorAll('img[data-name]')) {
+    const src = '/images/' + im.dataset.name + (im.dataset.langs.split(' ').includes(lang) ? '-' + lang : '') + '.webp';
+    if (!im.src.endsWith(src)) im.src = src;
+  }
+}
+sel.onchange = () => { try { localStorage.setItem('lang', sel.value); } catch (e) {} apply(sel.value); };
+apply(pick());
+</script>
+</body>
+</html>

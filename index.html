@@ -54,6 +54,8 @@ section[hidden]{display:none}
 .card h3 a:hover{color:var(--acc)}
 .card p{text-wrap:pretty;margin:0 0 10px;color:var(--mut);font-size:.95rem;line-height:1.6}
 .card p a{color:var(--acc)}
+.card a.guide{display:inline-block;margin:2px 0 12px;padding:7px 16px;border-radius:99px;border:1px solid rgba(255,122,26,.55);color:var(--acc2);font-weight:700;font-size:.9rem;white-space:nowrap;text-decoration:none;transition:.2s}
+.card a.guide:hover{background:rgba(255,122,26,.12);color:var(--fg)}
 .badge{display:block;width:max-content;font-size:.75rem;font-weight:700;color:var(--acc3);border:1px solid rgba(255,122,26,.55);background:rgba(255,122,26,.1);border-radius:99px;padding:1px 12px;margin:10px 0 0}
 footer{border-top:1px solid var(--line);margin-top:56px;color:var(--mut);text-align:center}
 footer a{color:var(--acc)}
@@ -81,18 +83,21 @@ footer a{color:var(--acc)}
     <h3>Cosmo Solitaire<span class="badge" data-i18n="soon">Coming soon</span></h3>
     <p data-i18n="cosmo">Cross the stars with your dog, one solitaire game at a time.</p>
     <a class="install" data-live="false" href="https://play.google.com/store/apps/details?id=com.cosmosolitaire.game" data-i18n="install">Get it on Google Play</a>
+    <a class="guide" href="/guide/cosmo/" data-i18n="guide">How to play</a>
   </div>
   <div class="card">
     <div class="thumb" data-initial="P"><img data-name="pipeworld" data-langs="ko" src="/images/pipeworld.webp" alt="Pipe World" width="800" height="391" loading="lazy"></div>
     <h3>Pipe World<span class="badge" data-i18n="soon">Coming soon</span></h3>
     <p data-i18n="pipe">Drill deep underground and build a world.</p>
     <a class="install" data-live="false" href="https://play.google.com/store/apps/details?id=com.pipeworld.game" data-i18n="install">Get it on Google Play</a>
+    <a class="guide" href="/guide/pipeworld/" data-i18n="guide">How to play</a>
   </div>
   <div class="card">
     <div class="thumb" data-initial="S"><img data-name="shinobi" data-langs="ko" src="/images/shinobi.webp" alt="Shinobi Slide" width="800" height="391" loading="lazy"></div>
     <h3>Shinobi Slide<span class="badge" data-i18n="soon">Coming soon</span></h3>
     <p data-i18n="shinobi">Slide, and clear the shinobi's path.</p>
     <a class="install" data-live="false" href="https://play.google.com/store/apps/details?id=com.dirtywayonly.shinobislide" data-i18n="install">Get it on Google Play</a>
+    <a class="guide" href="/guide/shinobi/" data-i18n="guide">How to play</a>
   </div>
 </section>
 
@@ -102,6 +107,7 @@ footer a{color:var(--acc)}
     <h3><a href="/diary/" data-i18n="diary_title">Time Machine Diary</a></h3>
     <p data-i18n="diary">A diary that shows you the same date in past years.</p>
     <a class="install" data-live="false" href="https://play.google.com/store/apps/details?id=com.timemachinediary.app" data-i18n="install">Get it on Google Play</a>
+    <a class="guide" href="/guide/diary/" data-i18n="guide">How to play</a>
     <p><a href="/diary/privacy/" data-i18n="privacy">Privacy Policy</a></p>
   </div>
 </section>
@@ -111,22 +117,22 @@ footer a{color:var(--acc)}
 <script>
 // 영어가 기본이다. 번역 문구는 아래 T 에 있고, 브라우저 언어를 자동으로 따른다(직접 고르면 기억한다).
 const T = {
-  ko: {tagline:'우리만의 길로.', games:'게임', apps:'앱', soon:'준비 중', install:'Google Play에서 설치', privacy:'개인정보처리방침',
+  ko: {guide:'플레이 방법', tagline:'우리만의 길로.', games:'게임', apps:'앱', soon:'준비 중', install:'Google Play에서 설치', privacy:'개인정보처리방침',
     cosmo:'반려견과 함께 우주를 건너며 즐기는 솔리테어 카드 게임', pipe:'드릴로 땅 속 깊은 곳을 뚫어 세상을 만드는 캐주얼 게임', shinobi:'밀고 또 밀어, 닌자의 길을 여는 슬라이드 퍼즐',
     diary_title:'타임머신 다이어리', diary:'오늘을 쓰러 왔다가, 과거의 나를 만나는 일기 앱'},
-  ja: {tagline:'私たちだけの道へ。', games:'ゲーム', apps:'アプリ', soon:'準備中', install:'Google Playでインストール', privacy:'プライバシーポリシー',
+  ja: {guide:'遊び方', tagline:'私たちだけの道へ。', games:'ゲーム', apps:'アプリ', soon:'準備中', install:'Google Playでインストール', privacy:'プライバシーポリシー',
     cosmo:'愛犬と宇宙を旅しながら遊ぶソリティアカードゲーム', pipe:'ドリルで地底深くを掘り進み、世界をつくるカジュアルゲーム', shinobi:'滑らせて、また滑らせて、忍者の道を切り開くスライドパズル',
     diary_title:'タイムマシン日記', diary:'今日を書きに来たら、過去の自分に出会える日記アプリ'},
-  es: {tagline:'Nuestro modo, nuestro camino.', games:'Juegos', apps:'Apps', soon:'Próximamente', install:'Descargar en Google Play', privacy:'Política de privacidad',
+  es: {guide:'Cómo jugar', tagline:'Nuestro modo, nuestro camino.', games:'Juegos', apps:'Apps', soon:'Próximamente', install:'Descargar en Google Play', privacy:'Política de privacidad',
     cosmo:'Un solitario de cartas para jugar con tu perro por el espacio', pipe:'Perfora las profundidades de la tierra y construye un mundo', shinobi:'Desliza una y otra vez para abrir el camino del shinobi',
     diary_title:'Diario Máquina del Tiempo', diary:'Un diario que te muestra la misma fecha de años anteriores'},
-  'pt-BR': {tagline:'Do nosso jeito, no nosso caminho.', games:'Jogos', apps:'Apps', soon:'Em breve', install:'Baixar no Google Play', privacy:'Política de Privacidade',
+  'pt-BR': {guide:'Como jogar', tagline:'Do nosso jeito, no nosso caminho.', games:'Jogos', apps:'Apps', soon:'Em breve', install:'Baixar no Google Play', privacy:'Política de Privacidade',
     cosmo:'Um jogo de paciência para jogar com seu cachorro pelo espaço', pipe:'Perfure as profundezas da terra e construa um mundo', shinobi:'Deslize, deslize de novo e abra o caminho do shinobi',
     diary_title:'Diário Máquina do Tempo', diary:'Um diário que mostra a mesma data de anos anteriores'},
-  th: {tagline:'ทางของเรา เส้นทางของเรา', games:'เกม', apps:'แอป', soon:'เร็วๆ นี้', install:'ติดตั้งบน Google Play', privacy:'นโยบายความเป็นส่วนตัว',
+  th: {guide:'วิธีเล่น', tagline:'ทางของเรา เส้นทางของเรา', games:'เกม', apps:'แอป', soon:'เร็วๆ นี้', install:'ติดตั้งบน Google Play', privacy:'นโยบายความเป็นส่วนตัว',
     cosmo:'เกมไพ่โซลิแทร์ที่เล่นกับสุนัขของคุณท่ามกลางจักรวาล', pipe:'เจาะลึกลงไปใต้พื้นดินเพื่อสร้างโลกขึ้นมา', shinobi:'เลื่อนแล้วเลื่อนอีก เปิดเส้นทางของนินจา',
     diary_title:'ไดอารี่ไทม์แมชชีน', diary:'ไดอารี่ที่แสดงวันเดียวกันของปีก่อน ๆ'},
-  'zh-TW': {tagline:'我們的方式，我們的路。', games:'遊戲', apps:'應用程式', soon:'即將推出', install:'在 Google Play 下載', privacy:'隱私權政策',
+  'zh-TW': {guide:'玩法說明', tagline:'我們的方式，我們的路。', games:'遊戲', apps:'應用程式', soon:'即將推出', install:'在 Google Play 下載', privacy:'隱私權政策',
     cosmo:'帶著愛犬遨遊太空的接龍紙牌遊戲', pipe:'用鑽頭鑽向地底深處，打造全新世界的休閒遊戲', shinobi:'滑了又滑，開出忍者之路的滑動拼圖',
     diary_title:'時光機日記', diary:'寫下今天，遇見過去的自己的日記 App'}
 };

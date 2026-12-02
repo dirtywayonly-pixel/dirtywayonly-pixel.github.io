@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipe World - How to play</title>
+<meta name="description" content="Drive a drill deep underground, eat ore to grow your pipe, and rescue people by building a world. The longer your pipe, the more people you save.">
+<meta name="theme-color" content="#0d0d10">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0d0d10;--fg:#eef0ff;--mut:#a8a8b5;--line:#2c2c35;--card:#17171c;--acc:#ff7a1a;--acc2:#ffb066;--acc3:#ff4d1a}
+html{background:var(--bg)}
+body{margin:0;overflow-wrap:break-word;background:
+ radial-gradient(900px 500px at 15% -10%,rgba(255,122,26,.20),transparent 60%),
+ radial-gradient(800px 500px at 100% 0%,rgba(255,77,26,.12),transparent 60%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg);
+ background-attachment:fixed;color:var(--fg);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP",sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+html:lang(ko) body{word-break:keep-all}
+html:lang(ja) body,html:lang(zh-TW) body{word-break:auto-phrase}
+a{color:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.back{text-decoration:none;font-weight:600;color:var(--mut);white-space:nowrap}
+.back:hover{color:var(--acc)}
+.top select{font:inherit;font-size:.85rem;color:var(--fg);background-color:rgba(23,23,28,.85);border:1px solid var(--line);border-radius:99px;padding:6px 30px 6px 14px;cursor:pointer;appearance:none;-webkit-appearance:none;
+ background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.top select:hover,.top select:focus-visible{border-color:var(--acc);outline:0}
+.top option{background:#17171c;color:#eef0ff}
+.thumb{border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1024/500;background:#111}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+h1{margin:20px 0 8px;font-size:1.9rem;line-height:1.25}
+.sum{margin:0 0 8px;color:var(--mut);font-size:1.02rem;text-wrap:pretty}
+.sec{margin-top:18px;padding:20px 22px;border-radius:16px;background:linear-gradient(160deg,rgba(30,30,38,.92),rgba(18,18,23,.92));border:1px solid var(--line);position:relative;overflow:hidden}
+.sec::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3))}
+.sec h2{margin:2px 0 12px;font-size:1.15rem;color:var(--acc2)}
+.sec ul{margin:0;padding-left:1.2em}
+.sec li{margin:0 0 10px;color:var(--fg);font-size:.98rem;text-wrap:pretty}
+.sec li:last-child{margin-bottom:0}
+.sec li::marker{color:var(--acc)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:var(--mut);text-align:center}
+@media (min-width:700px){main{padding-top:40px}h1{font-size:2.2rem}.sec li{font-size:1.02rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="/" data-i18n="back">← Home</a>
+<label class="sr" for="lang">Language</label>
+<select id="lang" aria-label="Language">
+<option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="th">ไทย</option><option value="zh-TW">繁體中文</option>
+</select></div>
+<div class="hero"><div class="thumb"><img data-name="pipeworld" data-langs="ko" src="/images/pipeworld.webp" alt="Pipe World" width="800" height="391"></div>
+<h1>Pipe World</h1>
+<p class="sum" data-i18n="summary">Drive a drill deep underground, eat ore to grow your pipe, and rescue people by building a world. The longer your pipe, the more people you save.</p></div>
+<section class="sec"><h2 data-i18n="h_controls">Controls</h2><ul><li data-i18n="s0i0">The drill never stops; it always moves forward on its own.</li><li data-i18n="s0i1">The screen is split into three columns. Hold the left column to curve left and the right column to curve right. Let go, or press both, to go straight.</li><li data-i18n="s0i2">Tap the middle column (or the pause button) to pause. Pausing has no limit, and the game also pauses by itself if the app is interrupted.</li><li data-i18n="s0i3">On the bottom control panel, the speed buttons change your speed in 10% steps. How many steps you get depends on your speed-controller gear.</li></ul></section><section class="sec"><h2 data-i18n="h_rules">Rules</h2><ul><li data-i18n="s1i0">Eat ore to grow. Ore comes in four kinds: aluminum, copper, iron and nickel (level 1 to 4). A level N ore makes your pipe N meters longer and gives N coins. Red arrows at the screen edge point to ore that is off-screen.</li><li data-i18n="s1i1">Avoid the walls and your own pipe. Touching a wall ends the run immediately. Touching your own pipe also ends it, unless you still have a shield charge.</li><li data-i18n="s1i2">The drill speeds up by 3% every 15 seconds, so the run gets faster and harder the longer you last.</li><li data-i18n="s1i3">The map starts small and grows as your pipe gets longer. You can only dig down to a maximum depth set by your gear.</li><li data-i18n="s1i4">Scoring: every 1 meter of pipe saves 3 people. Under 20 m the world fails; at 20 m or more your Pipe World is completed. Rescue coins equal the people saved, plus a bonus from your rocket body gear.</li></ul></section><section class="sec"><h2 data-i18n="h_more">More</h2><ul><li data-i18n="s2i0">Gear: there are six kinds (drill, rocket body, speed controller, steering, shield and magnet). Each has levels 0 to 4. You craft better gear in the workshop from parts, enhancement stones and coins; crafting always succeeds.</li><li data-i18n="s2i1">Daily attendance gives rewards on a 7-day cycle, and five daily missions give coins and parts. The day changes at 0:00 UTC, and you need an internet connection to start a new day.</li></ul></section>
+<footer>DirtyWayOnly · <a href="mailto:dirtywayonly@gmail.com">dirtywayonly@gmail.com</a></footer>
+</main>
+<script>
+const T = {"ko": {"back": "← 홈으로", "h_rules": "규칙", "h_controls": "조작 방법", "h_tips": "도움말", "h_start": "시작하기", "h_more": "더 알아보기", "summary": "드릴을 몰아 땅 속 깊이 파고들며 광석을 먹어 파이프를 늘리고, 세상을 만들어 사람들을 구하는 게임이에요. 파이프가 길수록 더 많은 사람을 구해요.", "s0i0": "드릴은 멈추지 않고 항상 저절로 앞으로 나아가요.", "s0i1": "화면을 가로로 3등분해요. 왼쪽 칸을 누르고 있으면 왼쪽으로, 오른쪽 칸을 누르고 있으면 오른쪽으로 돌아요. 손을 떼거나 양쪽을 함께 누르면 직진해요.", "s0i2": "가운데 칸이나 일시정지 버튼을 누르면 멈춰요. 횟수 제한은 없고, 전화 등으로 앱이 가려지면 자동으로 일시정지해요.", "s0i3": "아래 조작판의 속도 버튼으로 속도를 10%씩 바꿀 수 있어요. 바꿀 수 있는 칸 수는 속도제어장치 단계에 따라 달라요.", "s1i0": "광석을 먹으면 파이프가 늘어나요. 광석은 알루미늄, 구리, 철, 니켈 4종(1~4단계)이에요. N단계 광석은 파이프를 N미터 늘리고 N코인을 줘요. 화면 밖의 광석은 가장자리의 빨간 화살표가 알려 줘요.", "s1i1": "벽과 내 파이프를 피하세요. 벽에 닿으면 바로 끝나고, 내 파이프에 닿아도 끝나요. 단, 쉴드 횟수가 남아 있으면 한 번 버텨요.", "s1i2": "드릴은 15초마다 속도가 3%씩 빨라져요. 오래 버틸수록 빨라지고 어려워져요.", "s1i3": "맵은 작게 시작해서 파이프가 길어질수록 넓어져요. 장비에 따라 정해진 최대 깊이까지만 팔 수 있어요.", "s1i4": "점수: 파이프 1m마다 3명을 구해요. 20m 미만이면 실패, 20m 이상이면 파이프월드 완성이에요. 구출 코인은 구한 사람 수만큼이고, 로켓몸통 장비에 따라 보너스가 붙어요.", "s2i0": "장비: 드릴, 로켓몸통, 속도제어장치, 조향장치, 쉴드장치, 자석장치 6종이 있고 각각 0~4단계예요. 공방에서 부품, 강화석, 코인으로 더 좋은 장비를 만들 수 있고 제작은 항상 성공해요.", "s2i1": "출석 보상은 7일 주기로 받고, 매일 임무 5개를 완료하면 코인과 부품을 받아요. 하루는 UTC 0시에 바뀌며, 새 날을 시작하려면 인터넷 연결이 필요해요."}, "ja": {"back": "← ホームへ", "h_rules": "ルール", "h_controls": "操作方法", "h_tips": "ヒント", "h_start": "はじめに", "h_more": "その他", "summary": "ドリルを操って地底深くを掘り進み、鉱石を食べてパイプを伸ばし、世界をつくって人々を救うゲームです。パイプが長いほど多くの人を救えます。", "s0i0": "ドリルは止まらず、いつも自動で前へ進みます。", "s0i1": "画面を横に3等分します。左を押し続けると左へ、右を押し続けると右へ曲がります。離すか両側を同時に押すとまっすぐ進みます。", "s0i2": "中央の欄または一時停止ボタンで一時停止します。回数制限はなく、アプリが中断されたときも自動で一時停止します。", "s0i3": "下の操作パネルの速度ボタンで、速度を10%ずつ変えられます。変えられる段数は速度制御装置のレベルによります。", "s1i0": "鉱石を食べるとパイプが伸びます。鉱石はアルミニウム、銅、鉄、ニッケルの4種（レベル1〜4）。レベルNの鉱石はパイプをNメートル伸ばし、Nコインをくれます。画面外の鉱石は端の赤い矢印が知らせます。", "s1i1": "壁と自分のパイプを避けましょう。壁に触れるとすぐに終了、自分のパイプに触れても終了します（シールドが残っていれば1回耐えられます）。", "s1i2": "ドリルは15秒ごとに速度が3%上がります。長く生き延びるほど速く、難しくなります。", "s1i3": "マップは小さく始まり、パイプが長くなるほど広がります。掘れるのは装備で決まる最大深度までです。", "s1i4": "スコア：パイプ1mにつき3人を救出します。20m未満は失敗、20m以上でパイプワールド完成です。救出コインは救った人数ぶんで、ロケットボディの装備によるボーナスが付きます。", "s2i0": "装備：ドリル、ロケットボディ、速度制御装置、操舵装置、シールド装置、マグネット装置の6種で、それぞれレベル0〜4があります。工房で部品・強化石・コインを使ってより良い装備を作れます。製作は必ず成功します。", "s2i1": "出席報酬は7日周期で受け取れ、毎日5つのミッションを達成するとコインと部品がもらえます。1日は UTC 0時に切り替わり、新しい日を始めるにはインターネット接続が必要です。"}, "es": {"back": "← Inicio", "h_rules": "Reglas", "h_controls": "Controles", "h_tips": "Consejos", "h_start": "Primeros pasos", "h_more": "Más", "summary": "Guía un taladro bajo tierra, come mineral para alargar tu tubería y rescata a la gente construyendo un mundo. Cuanto más larga sea la tubería, más personas salvas.", "s0i0": "El taladro nunca se detiene; siempre avanza solo.", "s0i1": "La pantalla se divide en tres columnas. Mantén pulsada la izquierda para girar a la izquierda y la derecha para girar a la derecha. Suelta, o pulsa ambas, para ir recto.", "s0i2": "Toca la columna central (o el botón de pausa) para pausar. No hay límite de pausas, y el juego también se pausa solo si la app se interrumpe.", "s0i3": "Con los botones de velocidad del panel inferior cambias la velocidad en pasos del 10 %. Cuántos pasos tienes depende del nivel de tu controlador de velocidad.", "s1i0": "Come mineral para crecer. Hay cuatro tipos: aluminio, cobre, hierro y níquel (nivel 1 a 4). Un mineral de nivel N alarga la tubería N metros y da N monedas. Las flechas rojas del borde señalan el mineral fuera de pantalla.", "s1i1": "Evita las paredes y tu propia tubería. Tocar una pared termina la partida al instante. Tocar tu propia tubería también la termina, salvo que te quede una carga de escudo.", "s1i2": "El taladro se acelera un 3 % cada 15 segundos, así que la partida es más rápida y difícil cuanto más dure.", "s1i3": "El mapa empieza pequeño y crece a medida que se alarga la tubería. Solo puedes cavar hasta una profundidad máxima que depende de tu equipo.", "s1i4": "Puntuación: cada metro de tubería salva a 3 personas. Con menos de 20 m el mundo fracasa; con 20 m o más tu Pipe World se completa. Las monedas de rescate igualan a las personas salvadas, más un bonus del equipo de cuerpo de cohete.", "s2i0": "Equipo: hay seis tipos (taladro, cuerpo de cohete, controlador de velocidad, dirección, escudo e imán), cada uno con niveles 0 a 4. En el taller fabricas mejor equipo con piezas, piedras de mejora y monedas; la fabricación siempre tiene éxito.", "s2i1": "La asistencia diaria da recompensas en un ciclo de 7 días, y cinco misiones diarias dan monedas y piezas. El día cambia a las 0:00 UTC y necesitas conexión a internet para empezar un nuevo día."}, "pt-BR": {"back": "← Início", "h_rules": "Regras", "h_controls": "Controles", "h_tips": "Dicas", "h_start": "Primeiros passos", "h_more": "Mais", "summary": "Guie uma broca debaixo da terra, coma minério para esticar seu cano e salve pessoas construindo um mundo. Quanto maior o cano, mais pessoas você salva.", "s0i0": "A broca nunca para; ela sempre avança sozinha.", "s0i1": "A tela é dividida em três colunas. Segure a da esquerda para virar à esquerda e a da direita para virar à direita. Solte, ou toque as duas, para seguir reto.", "s0i2": "Toque a coluna do meio (ou o botão de pausa) para pausar. Não há limite, e o jogo também pausa sozinho se o app for interrompido.", "s0i3": "Com os botões de velocidade do painel inferior você muda a velocidade em passos de 10%. Quantos passos depende do nível do seu controlador de velocidade.", "s1i0": "Coma minério para crescer. Há quatro tipos: alumínio, cobre, ferro e níquel (nível 1 a 4). Um minério de nível N aumenta o cano em N metros e dá N moedas. Setas vermelhas na borda indicam o minério fora da tela.", "s1i1": "Evite as paredes e o seu próprio cano. Tocar uma parede termina a partida na hora. Tocar o próprio cano também termina, a menos que ainda tenha uma carga de escudo.", "s1i2": "A broca acelera 3% a cada 15 segundos, então a partida fica mais rápida e difícil quanto mais você durar.", "s1i3": "O mapa começa pequeno e cresce conforme o cano aumenta. Você só pode cavar até uma profundidade máxima definida pelo seu equipamento.", "s1i4": "Pontuação: cada metro de cano salva 3 pessoas. Com menos de 20 m o mundo falha; com 20 m ou mais seu Pipe World é concluído. As moedas de resgate igualam as pessoas salvas, mais um bônus do equipamento de corpo de foguete.", "s2i0": "Equipamento: são seis tipos (broca, corpo de foguete, controlador de velocidade, direção, escudo e ímã), cada um com níveis 0 a 4. Na oficina você fabrica equipamentos melhores com peças, pedras de aprimoramento e moedas; a fabricação sempre dá certo.", "s2i1": "A presença diária dá recompensas em um ciclo de 7 dias, e cinco missões diárias dão moedas e peças. O dia muda às 0:00 UTC e é preciso estar conectado à internet para começar um novo dia."}, "th": {"back": "← หน้าแรก", "h_rules": "กติกา", "h_controls": "วิธีควบคุม", "h_tips": "เคล็ดลับ", "h_start": "เริ่มต้นใช้งาน", "h_more": "เพิ่มเติม", "summary": "ขับสว่านลงใต้ดินลึก กินแร่เพื่อต่อท่อให้ยาวขึ้น และช่วยผู้คนด้วยการสร้างโลก ท่อยิ่งยาวก็ยิ่งช่วยคนได้มาก", "s0i0": "สว่านไม่เคยหยุด จะเคลื่อนไปข้างหน้าเองตลอดเวลา", "s0i1": "หน้าจอถูกแบ่งเป็น 3 ช่อง กดช่องซ้ายค้างเพื่อเลี้ยวซ้าย กดช่องขวาค้างเพื่อเลี้ยวขวา ปล่อยมือหรือกดทั้งสองข้างเพื่อไปตรง", "s0i2": "แตะช่องกลาง (หรือปุ่มหยุดชั่วคราว) เพื่อหยุด ไม่จำกัดจำนวนครั้ง และเกมจะหยุดเองเมื่อแอปถูกขัดจังหวะ", "s0i3": "ปุ่มความเร็วบนแผงควบคุมด้านล่างปรับความเร็วทีละ 10% จำนวนขั้นที่ปรับได้ขึ้นกับระดับอุปกรณ์ควบคุมความเร็ว", "s1i0": "กินแร่เพื่อให้ท่อยาวขึ้น แร่มี 4 ชนิด ได้แก่ อะลูมิเนียม ทองแดง เหล็ก และนิกเกิล (ระดับ 1–4) แร่ระดับ N ทำให้ท่อยาวขึ้น N เมตรและได้ N เหรียญ ลูกศรสีแดงที่ขอบจอชี้ไปยังแร่ที่อยู่นอกจอ", "s1i1": "หลบกำแพงและท่อของตัวเอง ชนกำแพงจะจบทันที ชนท่อของตัวเองก็จบเช่นกัน เว้นแต่ยังมีเกราะเหลืออยู่", "s1i2": "สว่านเร็วขึ้น 3% ทุก 15 วินาที ยิ่งอยู่รอดนานก็ยิ่งเร็วและยากขึ้น", "s1i3": "แผนที่เริ่มเล็กและขยายขึ้นเมื่อท่อยาวขึ้น ขุดได้ลึกสุดตามที่อุปกรณ์กำหนดเท่านั้น", "s1i4": "คะแนน: ท่อทุก 1 เมตรช่วยคนได้ 3 คน ต่ำกว่า 20 ม. ถือว่าล้มเหลว ตั้งแต่ 20 ม. ขึ้นไปสร้างPipe Worldสำเร็จ เหรียญช่วยเหลือเท่ากับจำนวนคนที่ช่วย บวกโบนัสจากอุปกรณ์ตัวจรวด", "s2i0": "อุปกรณ์: มี 6 ชนิด (สว่าน ตัวจรวด อุปกรณ์ควบคุมความเร็ว พวงมาลัย เกราะ และแม่เหล็ก) แต่ละชนิดมีระดับ 0–4 สร้างอุปกรณ์ที่ดีขึ้นได้ที่โรงงานด้วยชิ้นส่วน หินเสริมพลัง และเหรียญ การสร้างสำเร็จเสมอ", "s2i1": "การเช็กอินรายวันให้รางวัลเป็นรอบ 7 วัน และภารกิจประจำวัน 5 ภารกิจให้เหรียญและชิ้นส่วน วันใหม่เปลี่ยนตอน 0:00 UTC และต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเริ่มวันใหม่"}, "zh-TW": {"back": "← 回首頁", "h_rules": "規則", "h_controls": "操作方式", "h_tips": "小技巧", "h_start": "開始使用", "h_more": "更多", "summary": "駕駛鑽頭深入地底，吃礦石讓管線變長，建造新世界來拯救人們。管線越長，救出的人越多。", "s0i0": "鑽頭不會停下，會一直自動往前。", "s0i1": "畫面分成左、中、右三欄。按住左欄向左轉，按住右欄向右轉；放開或同時按兩邊則直走。", "s0i2": "點中間欄（或暫停鈕）即可暫停，次數不限；若應用程式被打斷，也會自動暫停。", "s0i3": "下方控制面板的速度鈕可以每次調整 10% 的速度，可調整的格數取決於速度控制裝置的等級。", "s1i0": "吃礦石就能讓管線變長。礦石有鋁、銅、鐵、鎳四種（1～4 級）；N 級礦石會讓管線增加 N 公尺並獲得 N 枚金幣。螢幕外的礦石由邊緣的紅色箭頭指示。", "s1i1": "請避開牆壁和自己的管線。碰到牆壁會立刻結束；碰到自己的管線也會結束，除非還有護盾次數。", "s1i2": "鑽頭每 15 秒加速 3%，撐得越久就越快、越困難。", "s1i3": "地圖一開始很小，管線越長就越大。最大可挖深度由你的裝備決定。", "s1i4": "計分：每 1 公尺管線可救 3 人。未滿 20 公尺為失敗，達到 20 公尺以上則完成管線世界。救援金幣等於救出的人數，再加上火箭機身裝備的加成。", "s2i0": "裝備：共有六種（鑽頭、火箭機身、速度控制裝置、轉向裝置、護盾裝置、磁鐵裝置），每種 0～4 級。可在工坊用零件、強化石與金幣製作更好的裝備，製作一定會成功。", "s2i1": "每日簽到以 7 天為一個循環給予獎勵，完成每日 5 項任務可獲得金幣與零件。一天在 UTC 0 點換日，開始新的一天需要連上網路。"}};
+const LANGS = ['en', ...Object.keys(T)];
+const nodes = [...document.querySelectorAll('[data-i18n]')];
+const EN = Object.fromEntries(nodes.map(n => [n.dataset.i18n, n.textContent]));
+const sel = document.getElementById('lang');
+function pick() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+  for (const l of navigator.languages || [navigator.language || 'en']) {
+    const c = String(l).toLowerCase();
+    if (c.startsWith('ko')) return 'ko';
+    if (c.startsWith('ja')) return 'ja';
+    if (c.startsWith('es')) return 'es';
+    if (c.startsWith('pt')) return 'pt-BR';
+    if (c.startsWith('th')) return 'th';
+    if (c === 'zh-tw' || c === 'zh-hk' || c === 'zh-mo' || c.includes('hant')) return 'zh-TW';
+    if (c.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+function apply(lang) {
+  document.documentElement.lang = lang;
+  sel.value = lang;
+  for (const n of nodes) n.textContent = (T[lang] && T[lang][n.dataset.i18n]) || EN[n.dataset.i18n];
+  for (const im of document.querySelectorAll('img[data-name]')) {
+    const src = '/images/' + im.dataset.name + (im.dataset.langs.split(' ').includes(lang) ? '-' + lang : '') + '.webp';
+    if (!im.src.endsWith(src)) im.src = src;
+  }
+}
+sel.onchange = () => { try { localStorage.setItem('lang', sel.value); } catch (e) {} apply(sel.value); };
+apply(pick());
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Machine Diary - How to play</title>
+<meta name="description" content="A diary that shows you the same date in past years the moment you open it. A few words and a few photos are enough.">
+<meta name="theme-color" content="#0d0d10">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0d0d10;--fg:#eef0ff;--mut:#a8a8b5;--line:#2c2c35;--card:#17171c;--acc:#ff7a1a;--acc2:#ffb066;--acc3:#ff4d1a}
+html{background:var(--bg)}
+body{margin:0;overflow-wrap:break-word;background:
+ radial-gradient(900px 500px at 15% -10%,rgba(255,122,26,.20),transparent 60%),
+ radial-gradient(800px 500px at 100% 0%,rgba(255,77,26,.12),transparent 60%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg);
+ background-attachment:fixed;color:var(--fg);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP",sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+html:lang(ko) body{word-break:keep-all}
+html:lang(ja) body,html:lang(zh-TW) body{word-break:auto-phrase}
+a{color:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.back{text-decoration:none;font-weight:600;color:var(--mut);white-space:nowrap}
+.back:hover{color:var(--acc)}
+.top select{font:inherit;font-size:.85rem;color:var(--fg);background-color:rgba(23,23,28,.85);border:1px solid var(--line);border-radius:99px;padding:6px 30px 6px 14px;cursor:pointer;appearance:none;-webkit-appearance:none;
+ background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.top select:hover,.top select:focus-visible{border-color:var(--acc);outline:0}
+.top option{background:#17171c;color:#eef0ff}
+.thumb{border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1024/500;background:#111}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+h1{margin:20px 0 8px;font-size:1.9rem;line-height:1.25}
+.sum{margin:0 0 8px;color:var(--mut);font-size:1.02rem;text-wrap:pretty}
+.sec{margin-top:18px;padding:20px 22px;border-radius:16px;background:linear-gradient(160deg,rgba(30,30,38,.92),rgba(18,18,23,.92));border:1px solid var(--line);position:relative;overflow:hidden}
+.sec::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3))}
+.sec h2{margin:2px 0 12px;font-size:1.15rem;color:var(--acc2)}
+.sec ul{margin:0;padding-left:1.2em}
+.sec li{margin:0 0 10px;color:var(--fg);font-size:.98rem;text-wrap:pretty}
+.sec li:last-child{margin-bottom:0}
+.sec li::marker{color:var(--acc)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:var(--mut);text-align:center}
+@media (min-width:700px){main{padding-top:40px}h1{font-size:2.2rem}.sec li{font-size:1.02rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="/" data-i18n="back">← Home</a>
+<label class="sr" for="lang">Language</label>
+<select id="lang" aria-label="Language">
+<option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="th">ไทย</option><option value="zh-TW">繁體中文</option>
+</select></div>
+<div class="hero"><div class="thumb"><img data-name="diary" data-langs="ko ja es pt-BR th zh-TW" src="/images/diary.webp" alt="Time Machine Diary" width="800" height="391"></div>
+<h1 data-i18n="diary_title">Time Machine Diary</h1>
+<p class="sum" data-i18n="summary">A diary that shows you the same date in past years the moment you open it. A few words and a few photos are enough.</p></div>
+<section class="sec"><h2 data-i18n="h_start">Getting started</h2><ul><li data-i18n="s0i0">The first screen shows your photos and words from one year ago today. You can also see every year of the same date together.</li><li data-i18n="s0i1">You can use the app without signing in. Photo access is optional too; if you allow it, photos and videos you took on that date appear as well.</li></ul></section><section class="sec"><h2 data-i18n="h_controls">Controls</h2><ul><li data-i18n="s1i0">To write an entry, tap "Fill a past day" on the first screen, or tap the date at the top left to pick a day with no entry. Add photos or videos and a short note, then save.</li><li data-i18n="s1i1">You can pick any date from 1900 to today, so you can fill in past days with old photos. Videos are saved up to the first minute.</li><li data-i18n="s1i2">Days with entries are marked with a dot on the calendar. Drafts are saved automatically, and you can edit or delete any entry later.</li></ul></section><section class="sec"><h2 data-i18n="h_more">More</h2><ul><li data-i18n="s2i0">Backup: sign in with Google to back up automatically to your own Google Drive and restore on a new phone. The app only handles the files it created and cannot see the rest of your Drive.</li><li data-i18n="s2i1">Privacy: there is no developer server, no ads and no analytics. Location tags are removed from the photos and videos you add; your gallery originals stay as they are.</li><li data-i18n="s2i2">Extras: fingerprint or PIN app lock, a once-a-day reminder (off at first), hiding days or photos you would rather not see, and light and dark screens.</li></ul></section>
+<footer>DirtyWayOnly · <a href="mailto:dirtywayonly@gmail.com">dirtywayonly@gmail.com</a></footer>
+</main>
+<script>
+const T = {"ko": {"back": "← 홈으로", "h_rules": "규칙", "h_controls": "조작 방법", "h_tips": "도움말", "h_start": "시작하기", "h_more": "더 알아보기", "summary": "앱을 열면 지난해 같은 날짜의 나를 보여주는 일기 앱이에요. 짧은 글과 사진 몇 장이면 충분해요.", "s0i0": "첫 화면에 1년 전 오늘의 사진과 글이 보여요. 해마다 모아보기로 같은 날짜의 기록을 한눈에 볼 수 있어요.", "s0i1": "로그인 없이도 쓸 수 있어요. 사진 접근도 선택이며, 허용하면 그날 휴대폰으로 찍은 사진·동영상도 함께 보여요.", "s1i0": "새 글은 첫 화면의 「지난 날 채우기」를 누르거나, 왼쪽 위 날짜를 눌러 기록 없는 날을 골라 남겨요. 사진·동영상과 짧은 글을 담고 저장해요.", "s1i1": "1900년부터 오늘까지 원하는 날짜에 남길 수 있어서 예전 사진으로 지난 날을 채울 수 있어요. 동영상은 처음 1분까지 저장돼요.", "s1i2": "기록이 있는 날은 달력에 점으로 표시돼요. 쓰던 글은 임시 저장되고, 기록은 나중에 고치거나 지울 수 있어요.", "s2i0": "백업: 구글 계정으로 로그인하면 내 구글 드라이브에 자동으로 백업하고, 새 휴대폰에서 복원할 수 있어요. 앱은 자기가 만든 파일만 다루고 드라이브의 다른 파일은 보지 못해요.", "s2i1": "개인정보: 개발자 서버가 없고 광고와 분석 도구도 없어요. 일기에 담는 사진·동영상에서는 위치 태그를 지우고, 갤러리 원본은 그대로예요.", "s2i2": "그 밖에: 지문·PIN 앱 잠금, 하루 한 번 알림(처음에는 꺼져 있어요), 보고 싶지 않은 날이나 사진 숨기기, 밝은 화면과 어두운 화면이 있어요.", "diary_title": "타임머신 다이어리"}, "ja": {"back": "← ホームへ", "h_rules": "ルール", "h_controls": "操作方法", "h_tips": "ヒント", "h_start": "はじめに", "h_more": "その他", "summary": "アプリを開くと、過去の同じ日付の自分を見せてくれる日記アプリです。短い文章と写真が数枚あれば十分です。", "s0i0": "最初の画面に、1年前の今日の写真と文章が表示されます。同じ日付の記録を年ごとにまとめて見ることもできます。", "s0i1": "ログインなしでも使えます。写真へのアクセスも任意で、許可するとその日に撮った写真や動画も表示されます。", "s1i0": "新しい日記は、最初の画面の「過去の日を埋める」を押すか、左上の日付を押して記録のない日を選んで書きます。写真・動画と短い文章を入れて保存します。", "s1i1": "1900年から今日まで好きな日付に残せるので、昔の写真で過去の日を埋められます。動画は最初の1分まで保存されます。", "s1i2": "記録のある日はカレンダーに点で表示されます。書きかけの文章は一時保存され、記録は後から編集・削除できます。", "s2i0": "バックアップ：Google でログインすると、ご自身の Google ドライブに自動でバックアップされ、新しい端末で復元できます。アプリは自分で作ったファイルだけを扱い、ドライブのほかのファイルは見られません。", "s2i1": "プライバシー：開発者のサーバーも広告も解析ツールもありません。日記に入れる写真・動画からは位置情報タグが削除され、ギャラリーの元の写真はそのままです。", "s2i2": "そのほか：指紋・PINのアプリロック、1日1回の通知（初期設定はオフ）、見たくない日や写真を隠す機能、ライト／ダーク画面があります。", "diary_title": "タイムマシン日記"}, "es": {"back": "← Inicio", "h_rules": "Reglas", "h_controls": "Controles", "h_tips": "Consejos", "h_start": "Primeros pasos", "h_more": "Más", "summary": "Un diario que te muestra la misma fecha de años anteriores en cuanto lo abres. Unas pocas palabras y unas cuantas fotos bastan.", "s0i0": "La primera pantalla muestra tus fotos y palabras de hace un año. También puedes ver juntos todos los años de la misma fecha.", "s0i1": "Puedes usar la app sin iniciar sesión. El acceso a las fotos también es opcional; si lo permites, aparecen también las fotos y vídeos que hiciste en esa fecha.", "s1i0": "Para escribir una entrada, toca «Rellenar un día pasado» en la primera pantalla, o toca la fecha de arriba a la izquierda para elegir un día sin entrada. Añade fotos o vídeos y una nota breve, y guarda.", "s1i1": "Puedes elegir cualquier fecha desde 1900 hasta hoy, así que puedes rellenar días pasados con fotos antiguas. Los vídeos se guardan hasta el primer minuto.", "s1i2": "Los días con entradas se marcan con un punto en el calendario. Los borradores se guardan automáticamente y puedes editar o borrar cualquier entrada más tarde.", "s2i0": "Copia de seguridad: inicia sesión con Google para guardar automáticamente en tu propio Google Drive y restaurar en un teléfono nuevo. La app solo gestiona los archivos que creó y no puede ver el resto de tu Drive.", "s2i1": "Privacidad: no hay servidor del desarrollador, ni anuncios ni analíticas. Se eliminan las etiquetas de ubicación de las fotos y vídeos que añades; los originales de tu galería no cambian.", "s2i2": "Extras: bloqueo de la app con huella o PIN, un recordatorio diario (desactivado al principio), ocultar días o fotos que prefieras no ver, y pantallas clara y oscura.", "diary_title": "Diario Máquina del Tiempo"}, "pt-BR": {"back": "← Início", "h_rules": "Regras", "h_controls": "Controles", "h_tips": "Dicas", "h_start": "Primeiros passos", "h_more": "Mais", "summary": "Um diário que mostra a mesma data de anos anteriores assim que você o abre. Poucas palavras e algumas fotos bastam.", "s0i0": "A primeira tela mostra suas fotos e palavras de um ano atrás. Você também pode ver todos os anos da mesma data juntos.", "s0i1": "Você pode usar o app sem fazer login. O acesso às fotos também é opcional; se permitir, as fotos e vídeos que tirou nessa data também aparecem.", "s1i0": "Para escrever uma entrada, toque em «Preencher um dia passado» na primeira tela, ou toque na data no canto superior esquerdo para escolher um dia sem entrada. Adicione fotos ou vídeos e uma nota curta, e salve.", "s1i1": "Você pode escolher qualquer data de 1900 até hoje, então dá para preencher dias passados com fotos antigas. Os vídeos são salvos até o primeiro minuto.", "s1i2": "Os dias com entradas são marcados com um ponto no calendário. Os rascunhos são salvos automaticamente e você pode editar ou apagar qualquer entrada depois.", "s2i0": "Backup: entre com o Google para fazer backup automático no seu próprio Google Drive e restaurar em um novo celular. O app só mexe nos arquivos que criou e não vê o resto do seu Drive.", "s2i1": "Privacidade: não há servidor do desenvolvedor, anúncios nem análises. As etiquetas de localização são removidas das fotos e vídeos que você adiciona; os originais da galeria ficam como estão.", "s2i2": "Extras: bloqueio do app por digital ou PIN, um lembrete diário (desligado no início), ocultar dias ou fotos que prefira não ver, e telas clara e escura.", "diary_title": "Diário Máquina do Tempo"}, "th": {"back": "← หน้าแรก", "h_rules": "กติกา", "h_controls": "วิธีควบคุม", "h_tips": "เคล็ดลับ", "h_start": "เริ่มต้นใช้งาน", "h_more": "เพิ่มเติม", "summary": "ไดอารี่ที่แสดงวันเดียวกันของปีก่อน ๆ ทันทีที่เปิดแอป แค่ข้อความสั้น ๆ กับรูปภาพไม่กี่รูปก็เพียงพอ", "s0i0": "หน้าแรกแสดงรูปและข้อความของวันนี้เมื่อปีที่แล้ว และดูวันเดียวกันของทุกปีรวมกันได้", "s0i1": "ใช้แอปได้โดยไม่ต้องเข้าสู่ระบบ การเข้าถึงรูปภาพก็เป็นทางเลือก หากอนุญาต รูปและวิดีโอที่ถ่ายในวันนั้นจะแสดงด้วย", "s1i0": "หากต้องการเขียน ให้แตะ \"เติมวันที่ผ่านมา\" ที่หน้าแรก หรือแตะวันที่มุมซ้ายบนเพื่อเลือกวันที่ยังไม่มีบันทึก ใส่รูปหรือวิดีโอกับข้อความสั้น ๆ แล้วบันทึก", "s1i1": "เลือกวันที่ใดก็ได้ตั้งแต่ปี 1900 ถึงวันนี้ จึงเติมวันที่ผ่านมาด้วยรูปเก่าได้ วิดีโอบันทึกได้ถึง 1 นาทีแรก", "s1i2": "วันที่มีบันทึกจะมีจุดบนปฏิทิน ฉบับร่างถูกบันทึกอัตโนมัติ และแก้ไขหรือลบบันทึกได้ภายหลัง", "s2i0": "การสำรองข้อมูล: เข้าสู่ระบบด้วย Google เพื่อสำรองไปยัง Google Drive ของคุณเองโดยอัตโนมัติ และกู้คืนบนโทรศัพท์เครื่องใหม่ แอปจัดการเฉพาะไฟล์ที่สร้างเอง และมองไม่เห็นไฟล์อื่นใน Drive", "s2i1": "ความเป็นส่วนตัว: ไม่มีเซิร์ฟเวอร์ของผู้พัฒนา ไม่มีโฆษณา และไม่มีเครื่องมือวิเคราะห์ ป้ายตำแหน่งจะถูกลบออกจากรูปและวิดีโอที่คุณเพิ่ม ต้นฉบับในแกลเลอรีไม่เปลี่ยน", "s2i2": "อื่น ๆ: ล็อกแอปด้วยลายนิ้วมือหรือ PIN การแจ้งเตือนวันละครั้ง (ปิดไว้ตอนแรก) ซ่อนวันหรือรูปที่ไม่อยากเห็น และหน้าจอโหมดสว่างและมืด", "diary_title": "ไดอารี่ไทม์แมชชีน"}, "zh-TW": {"back": "← 回首頁", "h_rules": "規則", "h_controls": "操作方式", "h_tips": "小技巧", "h_start": "開始使用", "h_more": "更多", "summary": "一打開就會顯示過去同一天的你的日記。幾句話和幾張照片就夠了。", "s0i0": "首頁會顯示一年前的今天的照片與文字，也可以把每一年同一天的記錄放在一起看。", "s0i1": "不登入也能使用。相片存取也是選擇性的；允許後，當天拍攝的照片和影片也會一併顯示。", "s1i0": "要寫日記，請在首頁點「補寫過去的日子」，或點左上角的日期，選一個沒有記錄的日子。加入照片或影片與簡短文字後儲存。", "s1i1": "可以選擇 1900 年到今天的任何日期，用舊照片補寫過去的日子。影片最多儲存前 1 分鐘。", "s1i2": "有記錄的日子會在日曆上以圓點標示。草稿會自動儲存，之後也能編輯或刪除任何記錄。", "s2i0": "備份：使用 Google 登入後，會自動備份到你自己的 Google 雲端硬碟，換新手機時可還原。應用程式只處理自己建立的檔案，看不到雲端硬碟中的其他檔案。", "s2i1": "隱私：沒有開發者伺服器，沒有廣告，也沒有分析工具。加入日記的照片與影片會移除位置標記，相簿中的原檔維持不變。", "s2i2": "其他：指紋或 PIN 應用程式鎖、每天一次的提醒（預設關閉）、隱藏不想看的日子或照片，以及淺色與深色畫面。", "diary_title": "時光機日記"}};
+const LANGS = ['en', ...Object.keys(T)];
+const nodes = [...document.querySelectorAll('[data-i18n]')];
+const EN = Object.fromEntries(nodes.map(n => [n.dataset.i18n, n.textContent]));
+const sel = document.getElementById('lang');
+function pick() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+  for (const l of navigator.languages || [navigator.language || 'en']) {
+    const c = String(l).toLowerCase();
+    if (c.startsWith('ko')) return 'ko';
+    if (c.startsWith('ja')) return 'ja';
+    if (c.startsWith('es')) return 'es';
+    if (c.startsWith('pt')) return 'pt-BR';
+    if (c.startsWith('th')) return 'th';
+    if (c === 'zh-tw' || c === 'zh-hk' || c === 'zh-mo' || c.includes('hant')) return 'zh-TW';
+    if (c.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+function apply(lang) {
+  document.documentElement.lang = lang;
+  sel.value = lang;
+  for (const n of nodes) n.textContent = (T[lang] && T[lang][n.dataset.i18n]) || EN[n.dataset.i18n];
+  for (const im of document.querySelectorAll('img[data-name]')) {
+    const src = '/images/' + im.dataset.name + (im.dataset.langs.split(' ').includes(lang) ? '-' + lang : '') + '.webp';
+    if (!im.src.endsWith(src)) im.src = src;
+  }
+}
+sel.onchange = () => { try { localStorage.setItem('lang', sel.value); } catch (e) {} apply(sel.value); };
+apply(pick());
+</script>
+</body>
+</html>

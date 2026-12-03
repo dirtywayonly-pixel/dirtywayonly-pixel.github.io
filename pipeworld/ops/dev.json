@@ -1,0 +1,84 @@
+{
+ "notices": [
+  {
+   "id": "TN1-1796273236486",
+   "kind": "일반",
+   "title": "시험 공지: 폰 확인 시작",
+   "body": "공지·우편·쿠폰이 잘 보이는지 확인하는 시험 글이에요.\n이 창은 게임을 켤 때 한 번만 떠요.",
+   "titleEn": "Test notice",
+   "bodyEn": "This is a test notice.\nThis window appears once.",
+   "start": 1796269636486,
+   "end": 1797482836486,
+   "popup": true,
+   "pin": true
+  },
+  {
+   "id": "TN2-1796273236486",
+   "kind": "점검",
+   "title": "시험 공지: 긴 글 읽기",
+   "body": "긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n긴 글을 위아래로 밀어 읽는지 확인해요.\n",
+   "titleEn": "Test notice: long text",
+   "bodyEn": "Swipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\nSwipe up and down to read.\n",
+   "start": 1796266036486,
+   "end": 1797482836486,
+   "popup": false,
+   "pin": false
+  }
+ ],
+ "mails": [
+  {
+   "id": "TM1-1796273236486",
+   "title": "시험 선물: 재료",
+   "body": "우편 받기 시험이에요.",
+   "titleEn": "Test gift: materials",
+   "bodyEn": "A test mail.",
+   "at": 1796269636486,
+   "days": 14,
+   "stage": -1,
+   "items": [
+    {
+     "id": "coin",
+     "n": 1000
+    },
+    {
+     "id": "frag",
+     "n": 5
+    },
+    {
+     "id": "enh",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "TM2-1796273236486",
+   "title": "시험 선물: 눈꽃 축제 조작판",
+   "body": "겨울 조작판 시험이에요. 받은 뒤 내 드릴 → UI설정에서 바꿔 보세요.",
+   "titleEn": "Test gift: Snow Festival panel",
+   "bodyEn": "Claim it, then change it in My Drill > Panel Style.",
+   "at": 1796266036486,
+   "days": 14,
+   "stage": -1,
+   "items": [
+    {
+     "id": "panel:winter",
+     "n": 1
+    }
+   ]
+  }
+ ],
+ "coupons": [
+  {
+   "id": "TC1-1796273236486",
+   "hash": "7113a822685fca443dc6d91bda2d3eb5b93a8f77f4a345afb563e0c22d3adc3f",
+   "start": 1796269636486,
+   "end": 1797482836486,
+   "items": [
+    {
+     "id": "coin",
+     "n": 777
+    }
+   ]
+  }
+ ]
+}

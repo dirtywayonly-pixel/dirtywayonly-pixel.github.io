@@ -80,11 +80,13 @@ function pick() {
   }
   return 'en';
 }
+// 한국어: 괄호·가운뎃점·% 뒤에서 단어가 끊기지 않게 붙인다
+const glue = (s, lang) => lang === 'ko' ? s.replace(/(\S)\(/g, '$1\u2060(').replace(/([%)])(?=[가-힣])/g, '$1\u2060').replace(/·/g, '\u2060·\u2060') : s;
 function apply(lang) {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   sel.value = lang;
-  for (const n of nodes) n.textContent = (T[lang] && T[lang][n.dataset.i18n]) || EN[n.dataset.i18n];
+  for (const n of nodes) n.textContent = glue((T[lang] && T[lang][n.dataset.i18n]) || EN[n.dataset.i18n], lang);
   for (const im of document.querySelectorAll('img[data-name]')) {
     const src = '/images/' + im.dataset.name + (im.dataset.langs.split(' ').includes(lang) ? '-' + lang : '') + '.webp';
     if (!im.src.endsWith(src)) im.src = src;

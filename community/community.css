@@ -16,9 +16,9 @@ h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.back{text-decoration:none;font-weight:600;color:var(--mut)}
+.back{flex:none;white-space:nowrap;text-decoration:none;font-weight:600;color:var(--mut)}
 .back:hover{color:var(--acc)}
-.top select{font:inherit;font-size:.85rem;color:var(--fg);background-color:rgba(23,23,28,.85);border:1px solid var(--line);border-radius:99px;padding:6px 30px 6px 14px;cursor:pointer;appearance:none;-webkit-appearance:none;
+.top select{min-width:0;max-width:100%;text-overflow:ellipsis;font:inherit;font-size:.85rem;color:var(--fg);background-color:rgba(23,23,28,.85);border:1px solid var(--line);border-radius:99px;padding:6px 30px 6px 14px;cursor:pointer;appearance:none;-webkit-appearance:none;
  background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 html[dir=rtl] .top select{padding:6px 14px 6px 30px;background-position:12px 55%,17px 55%}
 select:focus-visible,select:hover{border-color:var(--acc);outline:0}
@@ -66,7 +66,7 @@ form .btns{margin:0}
 .mail{overflow-wrap:anywhere}
 details{border-top:1px solid var(--line);padding:12px 0}
 details:first-of-type{border-top:0;padding-top:2px}
-summary{cursor:pointer;font-weight:600}
+summary{cursor:pointer;font-weight:600;text-wrap:balance}
 details p{margin-top:8px;color:var(--mut)}
 .links{margin:16px 0 0}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:var(--mut);text-align:center}

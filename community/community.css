@@ -54,6 +54,11 @@ h1{margin:16px 0 6px;font-size:1.8rem;line-height:1.3}
 .btn.fill{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:#0d0d10;font-weight:800}
 .btn.fill:hover{filter:brightness(1.1)}
 .btn:disabled{background:#24242c;border-color:#3a3a45;color:#8b8b98;cursor:not-allowed}
+.sec.join{border-color:rgba(255,122,26,.65);background:linear-gradient(160deg,rgba(66,38,22,.95),rgba(20,18,23,.95) 60%);box-shadow:0 0 36px rgba(255,122,26,.18)}
+.sec.join li{text-wrap:balance}
+.join .btns{margin:16px 0 12px}
+.join .btn.discord{min-width:min(100%,340px);font-size:1.1rem;padding:15px 26px}
+.join a.btn.discord{box-shadow:0 6px 26px rgba(255,122,26,.4)}
 form{display:grid;gap:14px;margin:14px 0}
 label{display:grid;gap:6px;min-width:0;font-weight:600;font-size:.92rem}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}

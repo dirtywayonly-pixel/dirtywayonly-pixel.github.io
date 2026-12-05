@@ -1,6 +1,6 @@
 // Discord 초대 링크는 이 한 줄만 바꾸면 모든 커뮤니티 페이지의 참여 버튼이 켜진다.
 // 예: const DISCORD_INVITE = 'https://discord.gg/xxxxxxx';
-const DISCORD_INVITE = '';
+const DISCORD_INVITE = 'https://discord.gg/nZ5fT333vr';
 
 const T = window.COMMUNITY_T;
 const LANGS = Object.keys(T);

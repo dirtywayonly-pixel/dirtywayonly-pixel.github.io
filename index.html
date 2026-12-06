@@ -73,6 +73,28 @@ section[hidden]{display:none}
 footer{border-top:1px solid var(--line);margin-top:56px;color:var(--mut);text-align:center}
 footer a{color:var(--acc)}
 @media (prefers-reduced-motion:reduce){.card,.tabs button{transition:none}.card:hover{transform:none}}
+
+.coupon-row{margin:0 0 12px}
+.coupon-btn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;width:100%;margin:0;padding:10px 12px;border-radius:12px;border:1px dashed rgba(255,122,26,.8);background:rgba(255,122,26,.08);color:var(--acc2);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:.2s}
+.coupon-btn:hover{background:rgba(255,122,26,.16);color:var(--fg)}
+.coupon-btn .dd{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--acc3);border:1px solid rgba(255,122,26,.55);border-radius:99px;padding:0 8px}
+.coupon-btn.expired{border-color:#3a3a45;background:#1b1b21;color:#8b8b98}
+.coupon-btn.expired .dd{color:#8b8b98;border-color:#3a3a45}
+.cp-ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.65)}
+.cp-ov.on{display:flex}
+.cp-box{width:min(380px,100%);border-radius:16px;padding:24px 20px 20px;background:linear-gradient(160deg,#1e1e26,#121217);border:1px solid var(--acc);box-shadow:0 12px 48px rgba(255,122,26,.25);text-align:center;position:relative}
+.cp-box h4{margin:0 0 6px;font-size:1.15rem}
+.cp-box .sub{margin:0 0 16px;color:var(--mut);font-size:.9rem;line-height:1.5;text-wrap:pretty}
+.cp-code{direction:ltr;unicode-bidi:isolate;display:flex;align-items:center;justify-content:center;margin:0 0 12px;padding:14px 10px;border-radius:12px;border:1px dashed var(--acc);background:rgba(255,122,26,.08);font-family:ui-monospace,Consolas,monospace;font-size:1.35rem;letter-spacing:.08em;font-weight:700;color:var(--fg);word-break:break-all}
+.cp-copy{display:block;width:100%;margin:0 0 14px;padding:10px;border:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#0d0d10;font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+.cp-time{margin:0 0 4px;font-size:.85rem;color:var(--mut)}
+.cp-time b{display:block;direction:ltr;unicode-bidi:isolate;margin-top:2px;font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--acc3)}
+.cp-note{margin:10px 0 0;font-size:.78rem;color:#8b8b98;line-height:1.5;text-wrap:pretty}
+.cp-x{position:absolute;top:8px;inset-inline-end:10px;border:0;background:none;color:var(--mut);font-size:1.4rem;cursor:pointer;line-height:1}
+.cp-box.expired{border-color:#3a3a45;box-shadow:none}
+.cp-box.expired .cp-code{border-color:#3a3a45;background:#1b1b21;color:#6c6c78;text-decoration:line-through}
+.cp-box.expired .cp-copy{background:#24242c;color:#8b8b98;cursor:not-allowed}
+.cp-box.expired .cp-time b{color:#c0392b}
 </style>
 </head>
 <body>
@@ -102,6 +124,7 @@ footer a{color:var(--acc)}
       <a class="guide" href="/guide/cosmo/" data-i18n="guide">How to play</a>
       <button class="install" type="button" disabled data-pkg="com.cosmosolitaire.game" data-i18n="install">Download</button>
     </div>
+    <div class="coupon-row" id="cpRow" hidden><button class="coupon-btn" id="cpBtn" type="button"><span id="cpLabel"></span><span class="dd" id="cpDd"></span></button></div>
   </div>
   <div class="card">
     <div class="thumb" data-initial="P"><img data-name="pipeworld" data-langs="ko" src="/images/pipeworld.webp" alt="Pipe World" width="800" height="391" loading="lazy"></div>
@@ -151,6 +174,17 @@ footer a{color:var(--acc)}
 
 <footer>DirtyWayOnly · <a href="mailto:dirtywayonly@gmail.com">dirtywayonly@gmail.com</a></footer>
 </main>
+<div class="cp-ov" id="cpOv" role="dialog" aria-modal="true" aria-labelledby="cpT">
+  <div class="cp-box" id="cpBox">
+    <button class="cp-x" id="cpX" type="button" aria-label="Close">×</button>
+    <h4 id="cpT"></h4>
+    <p class="sub" id="cpSub"></p>
+    <div class="cp-code" id="cpCode"></div>
+    <button class="cp-copy" id="cpCopy" type="button"></button>
+    <p class="cp-time"><span id="cpTl"></span><b id="cpTime"></b></p>
+    <p class="cp-note" id="cpNote"></p>
+  </div>
+</div>
 <script>
 // 영어가 기본이다. 번역 문구는 아래 T 에 있고, 브라우저 언어를 자동으로 따른다(직접 고르면 기억한다).
 const T = {
@@ -232,6 +266,313 @@ function show(id) {
 list.hidden = false;
 for (const t of tabs) t.onclick = () => { const id = t.getAttribute('aria-controls'); history.replaceState(null, '', location.search + '#' + id); show(id); };
 show(location.hash === '#apps' ? 'apps' : 'games');
+
+// 쿠폰(Cosmo Solitaire). COUPON.code 와 COUPON.ends 를 채우면, 카드에 설치 링크(정식 출시)가 켜진 뒤부터 쿠폰 버튼이 보인다.
+// ends 는 한국 시간 기준 ISO 시각(예: '2026-12-31T23:59:59+09:00'). 시각이 지나면 만료로 바뀐다.
+const COUPON = { code: '', ends: '' };
+const CP = {
+ "en": {
+  "btn": "🎁 Get coupon",
+  "btnx": "🎁 Coupon expired",
+  "t": "Launch coupon",
+  "sub": "A coupon to celebrate the Cosmo Solitaire launch. Copy the code below and use it.",
+  "copy": "Copy code",
+  "copied": "Copied!",
+  "tl": "Time left",
+  "ex": "Expired",
+  "exsub": "This coupon is no longer valid.",
+  "expnote": "Follow our Discord announcements for news.",
+  "note": "Not valid after the deadline.",
+  "d": "d"
+ },
+ "ko": {
+  "btn": "🎁 쿠폰 받기",
+  "btnx": "🎁 쿠폰 만료",
+  "t": "출시 기념 쿠폰",
+  "sub": "Cosmo Solitaire 정식 출시를 기념하는 쿠폰이에요. 아래 코드를 복사해서 사용하세요.",
+  "copy": "코드 복사",
+  "copied": "복사했어요!",
+  "tl": "남은 시간",
+  "ex": "기한이 지났어요",
+  "exsub": "이 쿠폰은 사용 기간이 끝났어요.",
+  "expnote": "새 소식은 Discord 공지에서 확인하세요.",
+  "note": "기한이 지나면 쓸 수 없어요.",
+  "d": "일"
+ },
+ "ja": {
+  "btn": "🎁 クーポンを受け取る",
+  "btnx": "🎁 クーポン期限切れ",
+  "t": "リリース記念クーポン",
+  "sub": "Cosmo Solitaire の正式リリースを記念したクーポンです。下のコードをコピーしてお使いください。",
+  "copy": "コードをコピー",
+  "copied": "コピーしました！",
+  "tl": "残り時間",
+  "ex": "期限が過ぎました",
+  "exsub": "このクーポンは有効期限が終了しました。",
+  "expnote": "最新情報は Discord のお知らせでご確認ください。",
+  "note": "期限を過ぎると使えません。",
+  "d": "日"
+ },
+ "es": {
+  "btn": "🎁 Obtener cupón",
+  "btnx": "🎁 Cupón caducado",
+  "t": "Cupón de lanzamiento",
+  "sub": "Un cupón para celebrar el lanzamiento de Cosmo Solitaire. Copia el código de abajo y úsalo.",
+  "copy": "Copiar código",
+  "copied": "¡Copiado!",
+  "tl": "Tiempo restante",
+  "ex": "Caducado",
+  "exsub": "Este cupón ya no es válido.",
+  "expnote": "Consulta las novedades en los anuncios de Discord.",
+  "note": "No es válido después de la fecha límite.",
+  "d": "d"
+ },
+ "pt-BR": {
+  "btn": "🎁 Pegar cupom",
+  "btnx": "🎁 Cupom expirado",
+  "t": "Cupom de lançamento",
+  "sub": "Um cupom para comemorar o lançamento de Cosmo Solitaire. Copie o código abaixo e use.",
+  "copy": "Copiar código",
+  "copied": "Copiado!",
+  "tl": "Tempo restante",
+  "ex": "Expirado",
+  "exsub": "Este cupom não é mais válido.",
+  "expnote": "Acompanhe as novidades nos anúncios do Discord.",
+  "note": "Não vale após o prazo.",
+  "d": "d"
+ },
+ "th": {
+  "btn": "🎁 รับคูปอง",
+  "btnx": "🎁 คูปองหมดอายุ",
+  "t": "คูปองฉลองการเปิดตัว",
+  "sub": "คูปองฉลองการเปิดตัว Cosmo Solitaire อย่างเป็นทางการ คัดลอกโค้ดด้านล่างไปใช้ได้เลย",
+  "copy": "คัดลอกโค้ด",
+  "copied": "คัดลอกแล้ว!",
+  "tl": "เวลาที่เหลือ",
+  "ex": "หมดเวลาแล้ว",
+  "exsub": "คูปองนี้หมดอายุแล้ว",
+  "expnote": "ติดตามข่าวสารได้ที่ประกาศใน Discord",
+  "note": "ใช้ไม่ได้หลังพ้นกำหนด",
+  "d": "วัน"
+ },
+ "zh-TW": {
+  "btn": "🎁 領取優惠券",
+  "btnx": "🎁 優惠券已過期",
+  "t": "上市紀念優惠券",
+  "sub": "慶祝 Cosmo Solitaire 正式上市的優惠券。請複製下方代碼使用。",
+  "copy": "複製代碼",
+  "copied": "已複製！",
+  "tl": "剩餘時間",
+  "ex": "已過期",
+  "exsub": "此優惠券已失效。",
+  "expnote": "最新消息請見 Discord 公告。",
+  "note": "逾期無法使用。",
+  "d": "天"
+ },
+ "fr": {
+  "btn": "🎁 Obtenir le coupon",
+  "btnx": "🎁 Coupon expiré",
+  "t": "Coupon de lancement",
+  "sub": "Un coupon pour fêter la sortie de Cosmo Solitaire. Copiez le code ci-dessous et utilisez-le.",
+  "copy": "Copier le code",
+  "copied": "Copié !",
+  "tl": "Temps restant",
+  "ex": "Expiré",
+  "exsub": "Ce coupon n’est plus valable.",
+  "expnote": "Retrouvez les nouvelles dans les annonces Discord.",
+  "note": "Non valable après la date limite.",
+  "d": "j"
+ },
+ "de": {
+  "btn": "🎁 Gutschein holen",
+  "btnx": "🎁 Gutschein abgelaufen",
+  "t": "Launch-Gutschein",
+  "sub": "Ein Gutschein zur Feier der Veröffentlichung von Cosmo Solitaire. Kopiere den Code unten und nutze ihn.",
+  "copy": "Code kopieren",
+  "copied": "Kopiert!",
+  "tl": "Verbleibende Zeit",
+  "ex": "Abgelaufen",
+  "exsub": "Dieser Gutschein ist nicht mehr gültig.",
+  "expnote": "Neuigkeiten findest du in den Discord-Ankündigungen.",
+  "note": "Nach Fristende nicht mehr gültig.",
+  "d": "T"
+ },
+ "it": {
+  "btn": "🎁 Ottieni il coupon",
+  "btnx": "🎁 Coupon scaduto",
+  "t": "Coupon di lancio",
+  "sub": "Un coupon per festeggiare l’uscita di Cosmo Solitaire. Copia il codice qui sotto e usalo.",
+  "copy": "Copia il codice",
+  "copied": "Copiato!",
+  "tl": "Tempo rimasto",
+  "ex": "Scaduto",
+  "exsub": "Questo coupon non è più valido.",
+  "expnote": "Trovi le novità negli annunci su Discord.",
+  "note": "Non valido dopo la scadenza.",
+  "d": "g"
+ },
+ "ru": {
+  "btn": "🎁 Получить купон",
+  "btnx": "🎁 Купон истёк",
+  "t": "Купон к релизу",
+  "sub": "Купон в честь релиза Cosmo Solitaire. Скопируйте код ниже и используйте его.",
+  "copy": "Скопировать код",
+  "copied": "Скопировано!",
+  "tl": "Осталось",
+  "ex": "Срок истёк",
+  "exsub": "Этот купон больше не действует.",
+  "expnote": "Новости смотрите в анонсах на Discord.",
+  "note": "После окончания срока не действует.",
+  "d": "д"
+ },
+ "id": {
+  "btn": "🎁 Ambil kupon",
+  "btnx": "🎁 Kupon kedaluwarsa",
+  "t": "Kupon peluncuran",
+  "sub": "Kupon untuk merayakan peluncuran Cosmo Solitaire. Salin kode di bawah dan gunakan.",
+  "copy": "Salin kode",
+  "copied": "Tersalin!",
+  "tl": "Sisa waktu",
+  "ex": "Kedaluwarsa",
+  "exsub": "Kupon ini sudah tidak berlaku.",
+  "expnote": "Cek kabar terbaru di pengumuman Discord.",
+  "note": "Tidak berlaku setelah batas waktu.",
+  "d": "h"
+ },
+ "vi": {
+  "btn": "🎁 Nhận mã ưu đãi",
+  "btnx": "🎁 Mã ưu đãi đã hết hạn",
+  "t": "Mã ưu đãi ra mắt",
+  "sub": "Mã ưu đãi mừng Cosmo Solitaire ra mắt. Hãy sao chép mã bên dưới để dùng.",
+  "copy": "Sao chép mã",
+  "copied": "Đã sao chép!",
+  "tl": "Thời gian còn lại",
+  "ex": "Đã hết hạn",
+  "exsub": "Mã ưu đãi này không còn hiệu lực.",
+  "expnote": "Xem tin mới ở kênh thông báo trên Discord.",
+  "note": "Hết hạn thì không dùng được.",
+  "d": "ngày"
+ },
+ "tr": {
+  "btn": "🎁 Kuponu al",
+  "btnx": "🎁 Kuponun süresi doldu",
+  "t": "Çıkış kuponu",
+  "sub": "Cosmo Solitaire’in çıkışını kutlayan bir kupon. Aşağıdaki kodu kopyalayıp kullan.",
+  "copy": "Kodu kopyala",
+  "copied": "Kopyalandı!",
+  "tl": "Kalan süre",
+  "ex": "Süresi doldu",
+  "exsub": "Bu kuponun süresi doldu.",
+  "expnote": "Haberler için Discord duyurularına bak.",
+  "note": "Son tarihten sonra geçerli değildir.",
+  "d": "g"
+ },
+ "hi": {
+  "btn": "🎁 कूपन पाएँ",
+  "btnx": "🎁 कूपन की अवधि समाप्त",
+  "t": "लॉन्च कूपन",
+  "sub": "Cosmo Solitaire के लॉन्च का जश्न मनाने वाला कूपन। नीचे दिया कोड कॉपी करके इस्तेमाल करें।",
+  "copy": "कोड कॉपी करें",
+  "copied": "कॉपी हो गया!",
+  "tl": "बचा हुआ समय",
+  "ex": "समाप्त",
+  "exsub": "यह कूपन अब मान्य नहीं है।",
+  "expnote": "खबरों के लिए Discord की घोषणाएँ देखें।",
+  "note": "समय सीमा के बाद मान्य नहीं।",
+  "d": "दिन"
+ },
+ "zh-CN": {
+  "btn": "🎁 领取优惠券",
+  "btnx": "🎁 优惠券已过期",
+  "t": "上线纪念优惠券",
+  "sub": "庆祝 Cosmo Solitaire 正式上线的优惠券。请复制下方代码使用。",
+  "copy": "复制代码",
+  "copied": "已复制！",
+  "tl": "剩余时间",
+  "ex": "已过期",
+  "exsub": "此优惠券已失效。",
+  "expnote": "最新消息请查看 Discord 公告。",
+  "note": "逾期无法使用。",
+  "d": "天"
+ },
+ "pl": {
+  "btn": "🎁 Odbierz kupon",
+  "btnx": "🎁 Kupon wygasł",
+  "t": "Kupon premierowy",
+  "sub": "Kupon z okazji premiery Cosmo Solitaire. Skopiuj poniższy kod i użyj go.",
+  "copy": "Kopiuj kod",
+  "copied": "Skopiowano!",
+  "tl": "Pozostało",
+  "ex": "Wygasł",
+  "exsub": "Ten kupon jest już nieważny.",
+  "expnote": "Nowości znajdziesz w ogłoszeniach na Discordzie.",
+  "note": "Nieważny po upływie terminu.",
+  "d": "d"
+ },
+ "nl": {
+  "btn": "🎁 Coupon ophalen",
+  "btnx": "🎁 Coupon verlopen",
+  "t": "Lanceringscoupon",
+  "sub": "Een coupon om de lancering van Cosmo Solitaire te vieren. Kopieer de code hieronder en gebruik hem.",
+  "copy": "Code kopiëren",
+  "copied": "Gekopieerd!",
+  "tl": "Resterende tijd",
+  "ex": "Verlopen",
+  "exsub": "Deze coupon is niet meer geldig.",
+  "expnote": "Nieuws vind je in de aankondigingen op Discord.",
+  "note": "Niet geldig na de einddatum.",
+  "d": "d"
+ },
+ "ar": {
+  "btn": "🎁 احصل على القسيمة",
+  "btnx": "🎁 انتهت القسيمة",
+  "t": "قسيمة الإطلاق",
+  "sub": "قسيمة احتفالًا بإطلاق Cosmo Solitaire. انسخ الرمز أدناه واستخدمه.",
+  "copy": "نسخ الرمز",
+  "copied": "تم النسخ!",
+  "tl": "الوقت المتبقي",
+  "ex": "انتهت",
+  "exsub": "لم تعد هذه القسيمة صالحة.",
+  "expnote": "تابع الأخبار في إعلانات Discord.",
+  "note": "لا تصلح بعد انتهاء المهلة.",
+  "d": "يوم"
+ }
+};
+(function () {
+  const row = document.getElementById('cpRow');
+  const endMs = Date.parse(COUPON.ends);
+  const card = row.closest('.card');
+  if (!COUPON.code || isNaN(endMs) || !card || !card.querySelector('a.install')) return;
+  row.hidden = false;
+  const $ = id => document.getElementById(id);
+  const pad = n => (n < 10 ? '0' : '') + n;
+  const tx = k => ((CP[document.documentElement.lang] || CP.en)[k]) || CP.en[k];
+  function tick() {
+    const ms = endMs - Date.now(), x = ms <= 0;
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+    const hms = pad(h) + ':' + pad(m) + ':' + pad(s);
+    $('cpBtn').classList.toggle('expired', x); $('cpBox').classList.toggle('expired', x);
+    $('cpLabel').textContent = tx(x ? 'btnx' : 'btn');
+    $('cpDd').textContent = x ? 'D+' : (d > 0 ? 'D-' + d : hms);
+    $('cpT').textContent = tx('t'); $('cpCode').textContent = COUPON.code;
+    $('cpSub').textContent = tx(x ? 'exsub' : 'sub'); $('cpTl').textContent = x ? '' : tx('tl');
+    $('cpTime').textContent = x ? tx('ex') : (d > 0 ? d + (tx('d').length > 1 ? ' ' : '') + tx('d') + ' ' + hms : hms);
+    const cb = $('cpCopy'); cb.disabled = x; if (!cb.dataset.busy) cb.textContent = tx('copy');
+    $('cpNote').textContent = tx(x ? 'expnote' : 'note');
+  }
+  tick(); setInterval(tick, 1000);
+  document.getElementById('lang').addEventListener('change', tick);
+  const open = () => { tick(); $('cpOv').classList.add('on'); $('cpX').focus(); };
+  const close = () => { $('cpOv').classList.remove('on'); $('cpBtn').focus(); };
+  $('cpBtn').onclick = open; $('cpX').onclick = close;
+  $('cpOv').onclick = e => { if (e.target === e.currentTarget) close(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('cpCopy').onclick = function () {
+    if (Date.now() >= endMs) return;
+    const b = this, done = () => { b.dataset.busy = '1'; b.textContent = tx('copied'); setTimeout(() => { delete b.dataset.busy; b.textContent = tx('copy'); }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(COUPON.code).then(done, done); else done();
+  };
+})();
 </script>
 </body>
 </html>

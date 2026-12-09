@@ -17,7 +17,8 @@ body{margin:0;overflow-wrap:break-word;background:
  radial-gradient(800px 500px at 100% 0%,rgba(255,77,26,.12),transparent 60%),
  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg);
- background-attachment:fixed;color:var(--fg);min-height:100vh}
+ background-attachment:fixed;color:var(--fg);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP",sans-serif}
+html:lang(ar) body{font-family:system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
 main{max-width:860px;padding:56px 20px 64px}
 .logo{display:block;width:min(100%,460px);height:auto;margin:0 0 4px -6px;filter:drop-shadow(0 0 28px rgba(255,122,26,.25))}
 html:lang(ko) body{word-break:keep-all}
@@ -71,7 +72,7 @@ section[hidden]{display:none}
 .card a.guide:hover{background:rgba(255,122,26,.12);color:var(--fg)}
 .badge{display:block;width:max-content;font-size:.75rem;font-weight:700;color:var(--acc3);border:1px solid rgba(255,122,26,.55);background:rgba(255,122,26,.1);border-radius:99px;padding:1px 12px;margin:10px 0 0}
 footer{border-top:1px solid var(--line);margin-top:56px;color:var(--mut);text-align:center}
-footer a{color:var(--acc)}
+footer a{color:var(--acc);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.card,.tabs button{transition:none}.card:hover{transform:none}}
 
 .coupon-row{margin:0 0 12px}

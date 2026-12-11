@@ -19,7 +19,7 @@ body{margin:0;overflow-wrap:break-word;background:
  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,var(--bg);
  background-attachment:fixed;color:var(--fg);min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP",sans-serif}
 html:lang(ar) body{font-family:system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
-main{max-width:860px;padding:56px 20px 64px}
+main{max-width:860px;margin:0 auto;padding:56px 20px 64px}
 .logo{display:block;width:min(100%,460px);height:auto;margin:0 0 4px -6px;filter:drop-shadow(0 0 28px rgba(255,122,26,.25))}
 html:lang(ko) body{word-break:keep-all}
 html:lang(ja) body,html:lang(zh-TW) body{word-break:auto-phrase}
@@ -27,6 +27,7 @@ html:lang(ja) body,html:lang(zh-TW) body{word-break:auto-phrase}
 .langbar select{font:inherit;font-size:.85rem;color:var(--fg);background-color:rgba(23,23,28,.85);border:1px solid var(--line);border-radius:99px;padding:6px 30px 6px 14px;cursor:pointer;appearance:none;-webkit-appearance:none;
  background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .langbar select:hover,.langbar select:focus-visible{border-color:var(--acc);outline:0}
+html[dir=rtl] .langbar select{padding:6px 14px 6px 30px;background-position:12px 55%,17px 55%}
 .langbar option{background:#17171c;color:#eef0ff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tag{margin:6px 0 0;color:var(--mut);font-size:1.02rem;line-height:1.7}
@@ -175,7 +176,7 @@ footer a{color:var(--acc);white-space:nowrap}
 <section id="apps" role="tabpanel" aria-labelledby="t-apps">
   <div class="card">
     <div class="thumb" data-initial="T"><img data-name="diary" data-langs="ko ja es pt-BR th zh-TW" src="/images/diary.webp" alt="Time Machine Diary" width="800" height="391" loading="lazy"></div>
-    <h3><a href="/diary/" data-i18n="diary_title">Time Machine Diary</a></h3>
+    <h3><a href="/diary/" data-i18n="diary_title">Time Machine Diary</a><span class="badge" data-i18n="soon">Coming soon</span></h3>
     <p data-i18n="diary">A diary that shows you the same date in past years.</p>
     <div class="actions">
       <a class="guide" href="/guide/diary/" data-i18n="guide_app">How to use</a>
@@ -557,12 +558,13 @@ const CP = {
   const close = () => { $('cpOv').classList.remove('on'); $('cpBtn').focus(); };
   $('cpBtn').onclick = open; $('cpX').onclick = close;
   $('cpOv').onclick = e => { if (e.target === e.currentTarget) close(); };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('cpOv').classList.contains('on')) close(); });
   $('cpTabs').onclick = e => { const b = e.target.closest('.cp-tab'); if (!b) return; sel = +b.dataset.i; built = ''; tick(); };
   $('cpCopy').onclick = function () {
     const x = items[sel]; if (!x || Date.now() >= x.end) return;
     const b = this, done = () => { b.dataset.busy = '1'; b.textContent = tx('copied'); setTimeout(() => { delete b.dataset.busy; tick(); }, 1500); };
-    if (navigator.clipboard) navigator.clipboard.writeText(x.c.code).then(done, done); else done();
+    const old = () => { getSelection().selectAllChildren($('cpCode')); try { if (document.execCommand('copy')) done(); } catch (e) {} };
+    if (navigator.clipboard) navigator.clipboard.writeText(x.c.code).then(done, old); else old();
   };
 })();
 </script>
